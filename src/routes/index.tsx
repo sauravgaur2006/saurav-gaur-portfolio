@@ -6,17 +6,36 @@ import {
   Mail,
   MapPin,
   Sparkles,
+  ExternalLink,
+  Code2,
+  Brain,
+  Layers,
+  Zap,
+  Trophy,
+  Users,
+  Rocket,
+  Target,
 } from "lucide-react";
+import sauravAsset from "@/assets/saurav.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Saurav Gaur — Software Developer & Full Stack Engineer" },
+      { title: "Saurav Gaur — Full Stack Developer & AI-Native Builder" },
       {
         name: "description",
         content:
-          "Saurav Gaur — CSE student at VIT Pune. MERN stack developer, DSA in C++, AI-native builder pursuing SDE roles.",
+          "Saurav Gaur — CSE @ VIT Pune. MERN stack developer, DSA in C++, building AI-powered products with modern tooling. Open to SDE roles.",
       },
+      { property: "og:title", content: "Saurav Gaur — Full Stack Developer" },
+      {
+        property: "og:description",
+        content:
+          "Building AI-powered systems for students. MERN · DSA · AI-native.",
+      },
+      { property: "og:image", content: sauravAsset.url },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Portfolio,
@@ -28,91 +47,183 @@ const LINKEDIN =
   "https://www.linkedin.com/in/saurav-gaur-612386326?utm_source=share_via&utm_content=profile&utm_medium=member_ios";
 
 const nav = [
+  { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
+];
+
+const timeline = [
+  {
+    year: "2022",
+    title: "SSC Board — 90.00%",
+    detail:
+      "Strong academic foundation with early curiosity for computers, math and how software actually works under the hood.",
+  },
+  {
+    year: "2024",
+    title: "HSC + MHT-CET — 92.33% · 98.7 %ile",
+    detail:
+      "Cracked MHT-CET with a top percentile, proving competitive edge under pressure and earning a seat at a top engineering college.",
+  },
+  {
+    year: "2024",
+    title: "VIT Pune — CSE (SGPA 9.00, CGPA 8.98)",
+    detail:
+      "Began Computer Engineering at Vishwakarma Institute of Technology, Pune — consistently in the top of the class.",
+  },
+  {
+    year: "2025",
+    title: "From Learner → Full-Stack Builder",
+    detail:
+      "Moved from pure academics to shipping real products with the MERN stack, Supabase and AI-native tooling in first year itself.",
+  },
+  {
+    year: "2026",
+    title: "DSA in C++ · SDE Focus",
+    detail:
+      "Deep in DSA with C++, system-design basics and DevOps fundamentals — preparing seriously for SDE roles while continuing to ship.",
+  },
 ];
 
 const projects = [
   {
-    tag: "AI Student OS — First Year Project",
+    featured: true,
+    tag: "AI Student OS — Featured",
     name: "FocusAI",
-    tagline: "An AI focus & productivity companion for students",
+    tagline: "An AI-powered focus & productivity companion for students",
     description:
-      "An AI-powered focus system that helps students plan deep-work sessions, block distractions and reflect on productivity with personalised nudges from an LLM.",
-    stack: ["React", "Node.js", "Supabase", "LLM APIs", "Tailwind"],
+      "An end-to-end focus system for students featuring AI-planned deep-work sessions, distraction blocking, streak tracking and personalised nudges from an LLM. Built to make studying measurable, calm and honest.",
+    stack: ["React", "Node.js", "Express", "Supabase", "LLM APIs", "Tailwind"],
     features: [
       "Adaptive focus timer with LLM coaching",
-      "Personalised session planner",
-      "Distraction analytics & streaks",
-      "Reflection journal with AI summaries",
+      "Personalised session & goal planner",
+      "Distraction analytics and streak system",
+      "Reflection journal with AI-generated summaries",
+      "Role-based auth with Supabase (RLS)",
     ],
+    liveUrl: GITHUB,
+    detailsUrl: GITHUB,
+    icon: Target,
   },
   {
-    tag: "AI Interview Prep — First Year Project",
+    featured: true,
+    tag: "AI Interview Prep — Featured",
     name: "VivaAI",
-    tagline: "AI-driven viva & interview preparation platform",
+    tagline: "An AI-driven viva & interview preparation platform",
     description:
-      "A conversational viva simulator that generates subject-aware questions, evaluates spoken answers in real time and returns structured feedback on clarity, depth and correctness.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "LLM APIs"],
+      "A conversational viva simulator that generates subject-aware questions, evaluates spoken answers in real time and returns structured feedback on clarity, depth and correctness. Designed to feel like a demanding but fair examiner.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "LLM APIs", "Tailwind"],
     features: [
       "Subject-aware AI question generation",
-      "Real-time answer evaluation",
-      "Voice-first Q&A flow",
-      "Session reports with weak-area drills",
+      "Real-time answer evaluation & scoring",
+      "Voice-first Q&A conversation flow",
+      "Detailed session reports with weak-area drills",
+      "History & progress tracking per subject",
     ],
+    liveUrl: GITHUB,
+    detailsUrl: GITHUB,
+    icon: Brain,
   },
 ];
 
 const skillGroups = [
   {
     label: "Languages",
-    items: ["C", "C++", "Python", "JavaScript"],
+    icon: Code2,
+    items: [
+      { name: "C++", level: 78 },
+      { name: "JavaScript", level: 85 },
+      { name: "Python", level: 75 },
+      { name: "C", level: 80 },
+    ],
   },
   {
-    label: "Full Stack — MERN",
-    items: ["MongoDB", "Express", "React", "Node.js", "Tailwind CSS"],
+    label: "Frontend",
+    icon: Layers,
+    items: [
+      { name: "React", level: 88 },
+      { name: "HTML / CSS", level: 92 },
+      { name: "Tailwind CSS", level: 88 },
+      { name: "TypeScript", level: 70 },
+    ],
   },
   {
     label: "Backend & Data",
-    items: ["Supabase", "REST APIs", "Auth & RLS", "PostgreSQL"],
+    icon: Zap,
+    items: [
+      { name: "Node.js / Express", level: 82 },
+      { name: "MongoDB", level: 78 },
+      { name: "Supabase / Postgres", level: 80 },
+      { name: "REST APIs & Auth", level: 82 },
+    ],
   },
   {
-    label: "Currently Learning",
-    items: ["DSA in C++", "System Design basics", "DevOps fundamentals"],
-  },
-  {
-    label: "AI Tools",
-    items: ["Claude", "Gemini", "Lovable", "Cursor"],
+    label: "AI & Tools",
+    icon: Brain,
+    items: [
+      { name: "LLM Integration", level: 82 },
+      { name: "Claude / Gemini", level: 88 },
+      { name: "Lovable / Cursor", level: 90 },
+      { name: "Git & GitHub", level: 85 },
+    ],
   },
 ];
 
-const education = [
+const learning = [
+  "DSA in C++",
+  "System Design basics",
+  "DevOps fundamentals",
+  "Advanced SQL & Postgres",
+];
+
+const experience = [
   {
-    year: "2024 — Present",
-    title: "B.Tech, Computer Engineering",
-    place: "Vishwakarma Institute of Technology, Pune",
-    detail: "SGPA 9.00 · CGPA 8.98",
+    title: "Full-Stack Product Building",
+    role: "Self-directed · 2025 — Present",
+    detail:
+      "Designing, building and shipping AI-native web products end-to-end using the MERN stack, Supabase and LLM APIs. Owning UX, schema, auth and deployment.",
+    tags: ["MERN", "Supabase", "LLM APIs", "Product design"],
+    icon: Rocket,
   },
   {
-    year: "2024",
-    title: "MHT-CET",
-    place: "Maharashtra State CET",
-    detail: "98.7 percentile",
+    title: "DSA & Interview Preparation",
+    role: "C++ · Ongoing",
+    detail:
+      "Grinding data structures and algorithms in C++ with a structured problem-solving approach — arrays, strings, recursion, trees, graphs and DP.",
+    tags: ["Arrays", "Trees", "Graphs", "DP"],
+    icon: Trophy,
   },
   {
-    year: "2024",
-    title: "Class XII — HSC",
-    place: "Higher Secondary Board",
-    detail: "92.33%",
+    title: "College Community & Teamwork",
+    role: "VIT Pune",
+    detail:
+      "Collaborating on student projects, hackathon-style builds and peer study groups. Building the soft skills that matter as much as the hard ones.",
+    tags: ["Collaboration", "Leadership", "Communication"],
+    icon: Users,
+  },
+];
+
+const beyond = [
+  {
+    title: "Football",
+    meta: "Midfielder · Weekend games",
+    detail:
+      "Team sport that keeps the body sharp and teaches spacing, timing and reading the field — skills that translate directly to shipping software.",
   },
   {
-    year: "2022",
-    title: "Class X — SSC",
-    place: "Secondary Board",
-    detail: "90.00%",
+    title: "Badminton",
+    meta: "Doubles regular",
+    detail:
+      "Fast, reactive, precise. A game of angles and anticipation — a great counterweight to hours in front of a screen.",
+  },
+  {
+    title: "Travelling",
+    meta: "New cities, new perspectives",
+    detail:
+      "Exploring new places broadens how I think about users, culture and design. Every trip resets the palette I build with.",
   },
 ];
 
@@ -120,14 +231,16 @@ function Portfolio() {
   return (
     <div className="min-h-screen grain">
       <Nav />
-      <main className="mx-auto max-w-6xl px-6 md:px-10">
+      <main>
         <Hero />
-        <About />
-        <Work />
-        <Skills />
-        <Education />
-        <Extracurriculars />
-        <Contact />
+        <div className="mx-auto max-w-6xl px-6 md:px-10">
+          <About />
+          <Projects />
+          <Skills />
+          <Experience />
+          <Beyond />
+          <Contact />
+        </div>
       </main>
       <Footer />
     </div>
@@ -138,15 +251,23 @@ function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b hairline backdrop-blur-xl bg-background/70">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
-        <a href="#top" className="flex items-center gap-2 text-sm tracking-widest uppercase">
-          <span className="inline-block h-2 w-2 rounded-full bg-primary" />
+        <a
+          href="#top"
+          className="flex items-center gap-2 text-sm tracking-widest uppercase"
+        >
+          <span className="inline-block h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
           <span className="text-muted-foreground">Saurav</span>
           <span className="text-foreground">Gaur</span>
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="hover:text-foreground transition-colors">
+            <a
+              key={n.href}
+              href={n.href}
+              className="hover:text-foreground transition-colors relative group"
+            >
               {n.label}
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all group-hover:w-full" />
             </a>
           ))}
         </nav>
@@ -154,7 +275,7 @@ function Nav() {
           href={`mailto:${EMAIL}`}
           className="group inline-flex items-center gap-2 rounded-full border hairline px-4 py-2 text-xs uppercase tracking-widest text-foreground hover:bg-surface transition-colors"
         >
-          Get in touch
+          Contact
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       </div>
@@ -164,53 +285,108 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="pt-24 pb-32 md:pt-36 md:pb-44">
-      <div className="flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-        </span>
-        Available for SDE roles
-        <span className="text-hairline">·</span>
-        <span className="inline-flex items-center gap-1">
-          <MapPin className="h-3 w-3" /> Pune, India
-        </span>
-      </div>
+    <section
+      id="top"
+      className="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32"
+    >
+      {/* Ambient orbs */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-primary/15 blur-[120px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-40 right-0 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[100px]"
+      />
 
-      <h1 className="font-display mt-8 text-[13vw] leading-[0.95] md:text-[8.5rem] tracking-tight">
-        Saurav
-        <br />
-        <span className="italic text-primary">Gaur.</span>
-      </h1>
+      <div className="relative mx-auto max-w-6xl px-6 md:px-10">
+        <div className="grid md:grid-cols-12 gap-12 items-center">
+          <div className="md:col-span-7 order-2 md:order-1">
+            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-muted-foreground">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              Available
+              <span className="text-hairline">·</span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3 w-3" /> Pune, India
+              </span>
+            </div>
 
-      <div className="mt-10 grid md:grid-cols-12 gap-8 items-end">
-        <p className="md:col-span-7 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
-          A Computer Engineering student at{" "}
-          <span className="text-foreground">VIT Pune</span>, building full-stack
-          products with the <span className="text-foreground">MERN stack</span>,
-          sharpening <span className="text-foreground">DSA in C++</span> and
-          shipping small, useful software with modern AI tools.
-        </p>
-        <div className="md:col-span-5 md:justify-self-end flex flex-wrap gap-3">
-          <a
-            href="#work"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
-          >
-            See selected work <ArrowUpRight className="h-4 w-4" />
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border hairline px-5 py-3 text-sm text-foreground hover:bg-surface transition-colors"
-          >
-            Contact
-          </a>
+            <p className="mt-8 text-2xl md:text-3xl font-display text-muted-foreground">
+              Hi, I&apos;m
+            </p>
+            <h1 className="font-display mt-2 text-[15vw] leading-[0.9] md:text-[7.5rem] tracking-tight">
+              Saurav
+              <br />
+              <span className="italic text-primary">Gaur.</span>
+            </h1>
+
+            <p className="mt-6 text-xs uppercase tracking-[0.28em] text-muted-foreground">
+              Full-Stack Developer · AI-Native Builder · SDE in the making
+            </p>
+
+            <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
+              Building AI-powered products with the{" "}
+              <span className="text-foreground">MERN stack</span>, learning{" "}
+              <span className="text-foreground">DSA in C++</span>, and shipping
+              small, useful software with modern AI tooling.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition-all shadow-[0_10px_40px_-10px_var(--color-primary)]"
+              >
+                Explore My Work
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border hairline px-6 py-3 text-sm text-foreground hover:bg-surface transition-colors"
+              >
+                Get in touch
+              </a>
+            </div>
+          </div>
+
+          {/* Portrait */}
+          <div className="md:col-span-5 order-1 md:order-2 flex justify-center md:justify-end">
+            <div className="relative">
+              <div
+                aria-hidden
+                className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl"
+              />
+              <div className="relative rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/60 via-primary/20 to-transparent">
+                <div className="rounded-[1.65rem] overflow-hidden bg-surface">
+                  <img
+                    src={sauravAsset.url}
+                    alt="Saurav Gaur — Full Stack Developer"
+                    className="h-[380px] w-[320px] md:h-[440px] md:w-[360px] object-cover"
+                  />
+                </div>
+              </div>
+              <div className="absolute -bottom-4 -left-4 rounded-full border hairline bg-background/80 backdrop-blur px-4 py-2 text-xs font-mono text-muted-foreground">
+                <span className="text-primary">●</span> VIT Pune · CGPA 8.98
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function SectionLabel({ eyebrow, title }: { eyebrow: string; title: string }) {
+function SectionLabel({
+  eyebrow,
+  title,
+  index,
+}: {
+  eyebrow: string;
+  title: string;
+  index: string;
+}) {
   return (
     <div className="mb-14 flex items-baseline justify-between gap-8 border-b hairline pb-6">
       <div>
@@ -220,7 +396,7 @@ function SectionLabel({ eyebrow, title }: { eyebrow: string; title: string }) {
         <h2 className="font-display mt-3 text-4xl md:text-6xl">{title}</h2>
       </div>
       <div className="hidden md:block text-xs text-muted-foreground font-mono">
-        — 0{eyebrow === "About" ? "1" : eyebrow === "Work" ? "2" : eyebrow === "Skills" ? "3" : eyebrow === "Education" ? "4" : eyebrow === "Beyond code" ? "5" : "6"}
+        — {index}
       </div>
     </div>
   );
@@ -229,113 +405,189 @@ function SectionLabel({ eyebrow, title }: { eyebrow: string; title: string }) {
 function About() {
   return (
     <section id="about" className="py-24 md:py-32">
-      <SectionLabel eyebrow="About" title="Engineer in the making." />
-      <div className="grid md:grid-cols-12 gap-10">
-        <div className="md:col-span-8 space-y-6 text-lg leading-relaxed text-muted-foreground">
+      <SectionLabel
+        eyebrow="The Journey"
+        title="About me."
+        index="01"
+      />
+      <div className="grid md:grid-cols-12 gap-12">
+        <div className="md:col-span-5 space-y-6 text-lg leading-relaxed text-muted-foreground">
           <p>
             I&apos;m Saurav — a first-principles thinker who loves turning ideas
-            into working products. I&apos;ve worked through{" "}
-            <span className="text-foreground">C, Python and JavaScript</span>,
-            and now spend most of my time building full-stack apps with the{" "}
+            into working products. My journey moved from{" "}
+            <span className="text-foreground">C, Python and JavaScript</span> to
+            shipping full-stack apps with the{" "}
             <span className="text-foreground">MERN stack</span> and Supabase.
           </p>
           <p>
             Right now I&apos;m deep into{" "}
             <span className="text-foreground">DSA with C++</span>, preparing for{" "}
-            <span className="text-foreground">SDE interviews</span> and
-            gradually picking up{" "}
-            <span className="text-foreground">DevOps fundamentals</span> to
+            <span className="text-foreground">SDE interviews</span> and picking
+            up <span className="text-foreground">DevOps fundamentals</span> to
             round out my engineering craft.
           </p>
           <p>
-            I use AI tools like Claude, Gemini, Lovable and Cursor daily — not
-            as a shortcut, but as leverage to ship faster and learn deeper.
+            I use AI tools — Claude, Gemini, Lovable, Cursor — daily. Not as a
+            shortcut, but as leverage to ship faster and learn deeper.
           </p>
+
+          <div className="grid grid-cols-2 gap-3 pt-6">
+            <StatCard k="CGPA" v="8.98" />
+            <StatCard k="MHT-CET" v="98.7 %ile" />
+            <StatCard k="Stack" v="MERN + AI" />
+            <StatCard k="Based in" v="Pune, IN" />
+          </div>
         </div>
-        <aside className="md:col-span-4 space-y-4 text-sm">
-          <StatRow k="Focus" v="SDE · Full-Stack" />
-          <StatRow k="Stack" v="MERN + Supabase" />
-          <StatRow k="Learning" v="DSA · C++ · DevOps" />
-          <StatRow k="Based in" v="Pune, India" />
-        </aside>
+
+        {/* Timeline */}
+        <div className="md:col-span-7">
+          <ol className="relative border-l hairline pl-8 space-y-10">
+            {timeline.map((t) => (
+              <li key={t.title} className="relative">
+                <span className="absolute -left-[37px] top-2 flex h-4 w-4 items-center justify-center rounded-full bg-background border hairline">
+                  <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_var(--color-primary)]" />
+                </span>
+                <div className="text-xs uppercase tracking-[0.25em] text-primary font-mono">
+                  {t.year}
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl mt-1">
+                  {t.title}
+                </h3>
+                <p className="text-muted-foreground mt-2 max-w-xl">
+                  {t.detail}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
 }
 
-function StatRow({ k, v }: { k: string; v: string }) {
+function StatCard({ k, v }: { k: string; v: string }) {
   return (
-    <div className="flex items-center justify-between border-b hairline py-3">
-      <span className="text-muted-foreground uppercase tracking-widest text-xs">
+    <div className="rounded-xl border hairline bg-surface/60 px-4 py-3">
+      <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
         {k}
-      </span>
-      <span className="text-foreground">{v}</span>
+      </div>
+      <div className="text-foreground text-lg mt-1 font-display">{v}</div>
     </div>
   );
 }
 
-function Work() {
+function Projects() {
   return (
-    <section id="work" className="py-24 md:py-32">
-      <SectionLabel eyebrow="Work" title="Selected projects." />
+    <section id="projects" className="py-24 md:py-32">
+      <SectionLabel
+        eyebrow="What I've built"
+        title="Systems, not projects."
+        index="02"
+      />
       <div className="space-y-8">
-        {projects.map((p, i) => (
-          <article
-            key={p.name}
-            className="group relative overflow-hidden rounded-3xl border hairline bg-surface/50 hover:bg-surface transition-colors"
-          >
-            <div className="grid md:grid-cols-12 gap-8 p-8 md:p-12">
-              <div className="md:col-span-7 space-y-6">
-                <div className="text-xs uppercase tracking-[0.25em] text-primary">
-                  {p.tag}
-                </div>
-                <div>
-                  <h3 className="font-display text-5xl md:text-6xl">
-                    {p.name}
-                    <span className="text-primary">.</span>
-                  </h3>
-                  <p className="mt-3 text-lg text-foreground">{p.tagline}</p>
-                </div>
-                <p className="text-muted-foreground leading-relaxed max-w-xl">
-                  {p.description}
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {p.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded-full border hairline px-3 py-1 text-xs text-muted-foreground font-mono"
-                    >
-                      {s}
+        {projects.map((p, i) => {
+          const Icon = p.icon;
+          return (
+            <article
+              key={p.name}
+              className="group relative overflow-hidden rounded-3xl border hairline bg-surface/40 hover:bg-surface transition-all duration-500"
+            >
+              {/* Glow */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-primary/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -left-32 -bottom-32 h-80 w-80 rounded-full bg-primary/5 blur-3xl"
+              />
+
+              <div className="relative grid md:grid-cols-12 gap-10 p-8 md:p-12">
+                {/* Left */}
+                <div className="md:col-span-7 space-y-6">
+                  <div className="flex items-center gap-3">
+                    <span className="rounded-full border hairline bg-background/50 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary font-mono">
+                      {p.tag}
                     </span>
-                  ))}
-                </div>
-              </div>
-              <div className="md:col-span-5 md:border-l md:pl-10 hairline">
-                <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4 flex items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5" /> Key features
-                </div>
-                <ul className="space-y-3">
-                  {p.features.map((f) => (
-                    <li
-                      key={f}
-                      className="flex items-start gap-3 text-sm text-foreground/90"
+                    <span className="text-xs font-mono text-muted-foreground">
+                      · 0{i + 1}
+                    </span>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="mt-2 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border hairline bg-background/50">
+                      <Icon className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-5xl md:text-6xl leading-none">
+                        {p.name}
+                        <span className="text-primary">.</span>
+                      </h3>
+                      <p className="mt-3 text-lg text-foreground/90">
+                        {p.tagline}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-muted-foreground leading-relaxed max-w-xl">
+                    {p.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {p.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-full border hairline bg-background/40 px-3 py-1 text-xs text-muted-foreground font-mono"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-4">
+                    <a
+                      href={p.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group/btn inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
                     >
-                      <span className="mt-2 h-1 w-4 shrink-0 bg-primary" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
+                      View Project
+                      <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+                    </a>
+                    <a
+                      href={p.detailsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border hairline px-5 py-2.5 text-sm text-foreground hover:bg-background/40 transition-colors"
+                    >
+                      View Details
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right: features */}
+                <div className="md:col-span-5 md:border-l md:pl-10 hairline">
+                  <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 flex items-center gap-2">
+                    <Sparkles className="h-3.5 w-3.5 text-primary" /> Key
+                    features
+                  </div>
+                  <ul className="space-y-4">
+                    {p.features.map((f) => (
+                      <li
+                        key={f}
+                        className="flex items-start gap-3 text-sm text-foreground/90"
+                      >
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-32 -top-32 h-72 w-72 rounded-full bg-primary/10 blur-3xl transition-opacity opacity-0 group-hover:opacity-100"
-            />
-            <div className="absolute left-8 top-8 md:left-12 md:top-12 text-xs font-mono text-muted-foreground">
-              0{i + 1}
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );
@@ -344,74 +596,157 @@ function Work() {
 function Skills() {
   return (
     <section id="skills" className="py-24 md:py-32">
-      <SectionLabel eyebrow="Skills" title="Tools of the trade." />
-      <div className="grid md:grid-cols-2 gap-x-16 gap-y-10">
-        {skillGroups.map((g) => (
-          <div key={g.label} className="border-t hairline pt-6">
-            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-              {g.label}
+      <SectionLabel
+        eyebrow="Tech Arsenal"
+        title="Skills & tools."
+        index="03"
+      />
+      <div className="grid md:grid-cols-2 gap-6">
+        {skillGroups.map((g) => {
+          const Icon = g.icon;
+          return (
+            <div
+              key={g.label}
+              className="group rounded-2xl border hairline bg-surface/40 p-7 hover:bg-surface transition-colors"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border hairline bg-background/50">
+                  <Icon className="h-4 w-4 text-primary" />
+                </div>
+                <div className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
+                  {g.label}
+                </div>
+              </div>
+              <div className="space-y-4">
+                {g.items.map((s) => (
+                  <div key={s.name}>
+                    <div className="flex items-baseline justify-between mb-1.5">
+                      <span className="text-sm text-foreground">{s.name}</span>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        {s.level}%
+                      </span>
+                    </div>
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-background/60">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-primary/70 to-primary transition-all duration-700"
+                        style={{ width: `${s.level}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {g.items.map((i) => (
-                <span
-                  key={i}
-                  className="rounded-md border hairline bg-surface px-3 py-1.5 text-sm text-foreground"
-                >
-                  {i}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
+          );
+        })}
+      </div>
+
+      <div className="mt-10 rounded-2xl border hairline bg-surface/40 p-7">
+        <div className="text-xs uppercase tracking-[0.28em] text-muted-foreground mb-4">
+          Currently learning
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {learning.map((l) => (
+            <span
+              key={l}
+              className="rounded-full border hairline bg-background/40 px-4 py-1.5 text-sm text-foreground"
+            >
+              {l}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-function Education() {
+function Experience() {
   return (
-    <section id="education" className="py-24 md:py-32">
-      <SectionLabel eyebrow="Education" title="Academic record." />
-      <ol className="relative border-l hairline">
-        {education.map((e) => (
-          <li key={e.title} className="mb-10 ml-6">
-            <span className="absolute -left-[5px] mt-2 h-2.5 w-2.5 rounded-full bg-primary" />
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <div>
-                <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
-                  {e.year}
-                </div>
-                <h3 className="font-display text-2xl md:text-3xl mt-1">
-                  {e.title}
-                </h3>
-                <p className="text-muted-foreground mt-1">{e.place}</p>
+    <section id="experience" className="py-24 md:py-32">
+      <SectionLabel
+        eyebrow="Impact & Activities"
+        title="Experience."
+        index="04"
+      />
+      <div className="grid md:grid-cols-3 gap-6">
+        {experience.map((e) => {
+          const Icon = e.icon;
+          return (
+            <div
+              key={e.title}
+              className="rounded-2xl border hairline bg-surface/40 p-7 hover:bg-surface transition-colors"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border hairline bg-background/50 mb-5">
+                <Icon className="h-5 w-5 text-primary" />
               </div>
-              <div className="font-mono text-sm text-primary">{e.detail}</div>
+              <h3 className="font-display text-2xl">{e.title}</h3>
+              <div className="text-xs font-mono text-primary mt-1">
+                {e.role}
+              </div>
+              <p className="text-muted-foreground text-sm mt-4 leading-relaxed">
+                {e.detail}
+              </p>
+              <div className="flex flex-wrap gap-2 mt-5">
+                {e.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border hairline bg-background/40 px-2.5 py-1 text-[11px] text-muted-foreground font-mono"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
-          </li>
-        ))}
-      </ol>
+          );
+        })}
+      </div>
+
+      <div id="education" className="mt-16">
+        <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-6">
+          Academic record
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { y: "2024 — Present", t: "B.Tech CSE, VIT Pune", d: "CGPA 8.98" },
+            { y: "2024", t: "MHT-CET", d: "98.7 percentile" },
+            { y: "2024", t: "HSC — Class XII", d: "92.33%" },
+            { y: "2022", t: "SSC — Class X", d: "90.00%" },
+          ].map((e) => (
+            <div
+              key={e.t}
+              className="rounded-xl border hairline bg-surface/40 p-5"
+            >
+              <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground font-mono">
+                {e.y}
+              </div>
+              <div className="font-display text-lg mt-1">{e.t}</div>
+              <div className="text-sm text-primary mt-1 font-mono">{e.d}</div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
 
-function Extracurriculars() {
-  const items = [
-    { title: "Football", detail: "Weekend games, midfield." },
-    { title: "Badminton", detail: "Doubles regular." },
-    { title: "Travelling", detail: "New cities, new perspectives." },
-  ];
+function Beyond() {
   return (
     <section id="beyond" className="py-24 md:py-32">
-      <SectionLabel eyebrow="Beyond code" title="Off the keyboard." />
+      <SectionLabel
+        eyebrow="Beyond Code"
+        title="Off the keyboard."
+        index="05"
+      />
       <div className="grid md:grid-cols-3 gap-6">
-        {items.map((i) => (
+        {beyond.map((b) => (
           <div
-            key={i.title}
-            className="rounded-2xl border hairline bg-surface p-8 hover:bg-surface-2 transition-colors"
+            key={b.title}
+            className="rounded-2xl border hairline bg-surface/40 p-8 hover:bg-surface transition-colors"
           >
-            <div className="font-display text-3xl">{i.title}</div>
-            <p className="text-muted-foreground mt-2 text-sm">{i.detail}</p>
+            <div className="font-display text-3xl">{b.title}</div>
+            <div className="text-xs font-mono text-primary mt-1">{b.meta}</div>
+            <p className="text-muted-foreground text-sm mt-4 leading-relaxed">
+              {b.detail}
+            </p>
           </div>
         ))}
       </div>
@@ -421,42 +756,48 @@ function Extracurriculars() {
 
 function Contact() {
   return (
-    <section id="contact" className="py-32 md:py-40">
-      <div className="rounded-3xl border hairline bg-surface p-10 md:p-16 relative overflow-hidden">
+    <section id="contact" className="py-24 md:py-32">
+      <div className="relative overflow-hidden rounded-3xl border hairline bg-surface p-10 md:p-16">
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-primary/15 blur-3xl"
         />
-        <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          Contact
-        </div>
-        <h2 className="font-display text-5xl md:text-7xl mt-4 max-w-3xl">
-          Let&apos;s build something{" "}
-          <span className="italic text-primary">meaningful.</span>
-        </h2>
-        <p className="mt-6 max-w-xl text-muted-foreground text-lg">
-          Open to SDE roles, internships and interesting collaborations. The
-          fastest way to reach me is email.
-        </p>
-        <div className="mt-10 grid sm:grid-cols-3 gap-4">
-          <ContactCard
-            icon={<Mail className="h-4 w-4" />}
-            label="Email"
-            value={EMAIL}
-            href={`mailto:${EMAIL}`}
-          />
-          <ContactCard
-            icon={<Linkedin className="h-4 w-4" />}
-            label="LinkedIn"
-            value="Saurav Gaur"
-            href={LINKEDIN}
-          />
-          <ContactCard
-            icon={<Github className="h-4 w-4" />}
-            label="GitHub"
-            value="@Sauravgaur2006"
-            href={GITHUB}
-          />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+        />
+        <div className="relative">
+          <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+            Let&apos;s connect
+          </div>
+          <h2 className="font-display text-5xl md:text-7xl mt-4 max-w-3xl">
+            Ready to build something{" "}
+            <span className="italic text-primary">meaningful.</span>
+          </h2>
+          <p className="mt-6 max-w-xl text-muted-foreground text-lg">
+            Open to SDE roles, internships and interesting collaborations. The
+            fastest way to reach me is email.
+          </p>
+          <div className="mt-10 grid sm:grid-cols-3 gap-4">
+            <ContactCard
+              icon={<Mail className="h-4 w-4" />}
+              label="Email"
+              value={EMAIL}
+              href={`mailto:${EMAIL}`}
+            />
+            <ContactCard
+              icon={<Linkedin className="h-4 w-4" />}
+              label="LinkedIn"
+              value="Saurav Gaur"
+              href={LINKEDIN}
+            />
+            <ContactCard
+              icon={<Github className="h-4 w-4" />}
+              label="GitHub"
+              value="@Sauravgaur2006"
+              href={GITHUB}
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -481,11 +822,11 @@ function ContactCard({
       rel={href.startsWith("http") ? "noreferrer" : undefined}
       className="group flex items-center justify-between rounded-2xl border hairline bg-background/40 px-5 py-4 hover:bg-background transition-colors"
     >
-      <div>
+      <div className="min-w-0">
         <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground flex items-center gap-2">
           {icon} {label}
         </div>
-        <div className="mt-1 text-foreground truncate max-w-[16rem]">{value}</div>
+        <div className="mt-1 text-foreground truncate">{value}</div>
       </div>
       <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
