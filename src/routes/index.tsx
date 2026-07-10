@@ -655,7 +655,7 @@ function Projects() {
                   </p>
 
                   <div className="flex flex-wrap gap-2 pt-2">
-                    {p.stack.map((s) => (
+                    {p.tech.map((s) => (
                       <span
                         key={s}
                         className="rounded-full border hairline bg-background/40 px-3 py-1 text-xs text-muted-foreground font-mono"
