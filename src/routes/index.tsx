@@ -24,17 +24,17 @@ import vivaStackAsset from "@/assets/vivaai-tech-stack.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Saurav Gaur — Full Stack Developer & AI-Native Builder" },
+      { title: "Saurav Gaur Portfolio" },
       {
         name: "description",
         content:
           "Saurav Gaur — CSE @ VIT Pune. MERN stack developer, DSA in C++, building AI-powered products with modern tooling. Open to SDE roles.",
       },
-      { property: "og:title", content: "Saurav Gaur — Full Stack Developer" },
+      { property: "og:title", content: "Saurav Gaur Portfolio" },
       {
         property: "og:description",
         content:
-          "Building AI-powered systems for students. MERN · DSA · AI-native.",
+          "Saurav Gaur — CSE @ VIT Pune. MERN stack developer, DSA in C++, building AI-powered products with modern tooling. Open to SDE roles.",
       },
       { property: "og:image", content: sauravAsset.url },
       { property: "og:type", content: "profile" },

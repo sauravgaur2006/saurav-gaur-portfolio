@@ -77,21 +77,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Saurav Gaur — Software Developer & Full Stack Engineer" },
+      { title: "Saurav Gaur Portfolio" },
       {
         name: "description",
         content:
-          "Portfolio of Saurav Gaur — Computer Engineering student at VIT Pune building with the MERN stack, learning DSA in C++ and pursuing SDE opportunities.",
+          "Saurav Gaur — CSE @ VIT Pune. MERN stack developer, DSA in C++, building AI-powered products with modern tooling. Open to SDE roles.",
       },
       { name: "author", content: "Saurav Gaur" },
-      { property: "og:title", content: "Saurav Gaur — Software Developer" },
+      { property: "og:title", content: "Saurav Gaur Portfolio" },
       {
         property: "og:description",
         content:
-          "MERN stack developer, DSA learner and AI-native builder based in Pune, India.",
+          "Saurav Gaur — CSE @ VIT Pune. MERN stack developer, DSA in C++, building AI-powered products with modern tooling. Open to SDE roles.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Saurav Gaur Portfolio" },
+      { name: "twitter:description", content: "Saurav Gaur — CSE @ VIT Pune. MERN stack developer, DSA in C++, building AI-powered products with modern tooling. Open to SDE roles." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/11215e6d-8026-4209-8e00-a8b2c3a4cf6f/id-preview-927386e2--68c5a84a-b371-46ff-b0f7-931c4a0d9aad.lovable.app-1783679496987.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/11215e6d-8026-4209-8e00-a8b2c3a4cf6f/id-preview-927386e2--68c5a84a-b371-46ff-b0f7-931c4a0d9aad.lovable.app-1783679496987.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
