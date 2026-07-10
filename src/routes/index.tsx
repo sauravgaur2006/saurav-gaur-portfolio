@@ -17,6 +17,9 @@ import {
   Target,
 } from "lucide-react";
 import sauravAsset from "@/assets/saurav.png.asset.json";
+import vivaWorkflowAsset from "@/assets/vivaai-workflow.png.asset.json";
+import vivaSystemAsset from "@/assets/vivaai-system-architecture.png.asset.json";
+import vivaStackAsset from "@/assets/vivaai-tech-stack.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,7 +55,6 @@ const nav = [
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
 ];
 
 const timeline = [
@@ -84,11 +86,40 @@ const timeline = [
     year: "2026",
     title: "DSA in C++ · SDE Focus",
     detail:
-      "Deep in DSA with C++, system-design basics and DevOps fundamentals — preparing seriously for SDE roles while continuing to ship.",
+      "Deep in DSA with C++ and preparing seriously for SDE roles while continuing to ship. DevOps is something I will be learning next.",
   },
 ];
 
-const projects = [
+type ProjectSection = {
+  heading: string;
+  body?: string;
+  bullets?: string[];
+};
+
+type ProjectImage = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
+type Project = {
+  featured: boolean;
+  tag: string;
+  name: string;
+  tagline: string;
+  description: string;
+  longDescription: string;
+  highlights: string[];
+  tech: string[];
+  features: string[];
+  sections: ProjectSection[];
+  images: ProjectImage[];
+  liveUrl: string;
+  detailsUrl: string;
+  icon: typeof Target;
+};
+
+const projects: Project[] = [
   {
     featured: true,
     tag: "AI Student OS — Featured",
@@ -96,15 +127,45 @@ const projects = [
     tagline: "A complete AI-powered student operating system",
     description:
       "An end-to-end platform for students featuring AI-powered timetable generation, doubt-solving, streak tracking, and real-time collaboration with role-based access. Built to make campus life measurable, connected and intelligent.",
-    stack: ["React", "Supabase", "Python", "Genetic Algorithms", "LLM APIs", "Tailwind"],
+    longDescription:
+      "EduLink is a unified student operating system that combines scheduling, learning, and collaboration into a single AI-powered platform. It replaces fragmented tools with one cohesive workspace built on a real-time database and role-based architecture.",
+    highlights: ["AI-Driven", "Real-Time", "Role-Based", "Scalable"],
+    tech: ["React", "Supabase", "Python", "Genetic Algorithms", "LLM APIs"],
     features: [
       "Genetic Algorithm timetable engine",
       "AI doubt-solving system with contextual answers",
       "Streak & gamification system to build study habits",
       "Role-based architecture (student / faculty / admin)",
       "Real-time sync across devices via Supabase",
-      "Collaborative study rooms and notes sharing",
     ],
+    sections: [
+      {
+        heading: "Core Features",
+        bullets: [
+          "Genetic Algorithm-based timetable generator with constraint solving",
+          "AI doubt-solving combining LLM answers with community responses",
+          "GitHub-style streak heatmap and gamified progress",
+          "Faculty, student, and admin roles with granular permissions",
+          "Real-time sync across devices powered by Supabase",
+        ],
+      },
+      {
+        heading: "How It Was Built",
+        body:
+          "EduLink uses React with a Supabase backend for realtime data and authentication. The timetable engine runs in Python using a genetic algorithm with mutation, crossover, and a fitness function tuned to institutional constraints. LLM APIs power the doubt system, with a quality scoring layer that ranks AI and community answers side-by-side.",
+      },
+      {
+        heading: "Tech Stack",
+        bullets: [
+          "React + Vite",
+          "Supabase (Realtime + Auth)",
+          "Python (Genetic Algorithms)",
+          "LLM APIs",
+          "Tailwind CSS",
+        ],
+      },
+    ],
+    images: [],
     liveUrl: "https://edulink-connect.vercel.app",
     detailsUrl: "https://edulink-connect.vercel.app",
     icon: Target,
@@ -113,17 +174,87 @@ const projects = [
     featured: true,
     tag: "AI Interview Prep — Featured",
     name: "VivaAI",
-    tagline: "An AI-driven viva & interview preparation platform with proctoring",
+    tagline: "Secure, AI-powered viva examination platform",
     description:
-      "A conversational viva simulator that generates subject-aware questions, evaluates spoken answers in real time and returns structured feedback on clarity, depth and correctness. Includes an AI proctor to keep sessions honest — designed to feel like a demanding but fair examiner.",
-    stack: ["React", "Node.js", "Supabase", "LLM APIs", "Web Speech API", "Tailwind"],
+      "A production-grade platform that automates oral examinations with AI question generation, real-time evaluation, and computer-vision proctoring — fair, scalable, and secure by design.",
+    longDescription:
+      "VivaAI replaces traditional oral examinations with a scalable, real-time, monitored system. It combines LLM-driven question generation and evaluation with computer-vision proctoring to ensure fairness, prevent cheating, and provide a seamless experience for both faculty and students.",
+    highlights: ["AI-Driven", "Real-Time", "Secure by Design", "Scalable", "High Performance"],
+    tech: ["React", "Node.js", "Supabase", "Groq LLM", "Python CV", "WebSockets"],
     features: [
-      "Subject-aware AI question generation",
-      "Real-time answer evaluation & scoring",
-      "Voice-first Q&A conversation flow",
-      "AI proctoring with tab-switch & focus tracking",
-      "Detailed session reports with weak-area drills",
-      "History & progress tracking per subject",
+      "AI question generation (Easy / Medium / Hard)",
+      "Unique shuffled test per student",
+      "Real-time lobby with faculty approval",
+      "Speech + text answering with auto-save",
+      "AI evaluation with faculty override",
+    ],
+    sections: [
+      {
+        heading: "Core Features",
+        bullets: [
+          "AI Question Generation — descriptive viva questions from syllabus topics, categorized Easy / Medium / Hard, fully editable before publishing",
+          "Unique Test System — every student gets a shuffled, balanced set with no repetition or sharing",
+          "Real-Time Viva Workflow — lobby system with faculty approval, one student at a time",
+          "Speech + Text Answering — speech-to-text with manual editing and auto-save",
+          "AI-Based Evaluation — accuracy-based scoring with faculty override",
+          "Result Management — 'Result Pending' until faculty publishes with mandatory remarks",
+        ],
+      },
+      {
+        heading: "Proctoring & Anti-Cheating",
+        bullets: [
+          "Continuous webcam monitoring with periodic snapshot streaming",
+          "AI detection of mobile phone usage and multiple persons",
+          "Fullscreen enforcement, tab switch detection, window blur tracking",
+          "Copy-paste, right-click, and dev-tools restrictions",
+          "Violation logging with precise timestamps for faculty review",
+        ],
+      },
+      {
+        heading: "Security Architecture",
+        bullets: [
+          "Zero Trust architecture with session validation on every request",
+          "Single-device login enforcement",
+          "Laptop-only access restriction",
+          "OWASP Top 10 protection (XSS, SQLi, CSRF)",
+          "Secure APIs with input validation and rate limiting",
+          "Encrypted data transmission & storage",
+        ],
+      },
+      {
+        heading: "How It Was Built",
+        body:
+          "The frontend is a responsive React app talking to a Node.js API gateway with JWT-based auth and role-based access control. Supabase stores users, tests, responses, marks, sessions, and audit logs. Groq's LLM APIs power both question generation and answer evaluation, while a Python computer-vision service handles webcam capture, activity detection, and snapshot streaming. WebSockets deliver live lobby updates, faculty-student events, proctoring alerts, and result notifications in real time. The system is deployed on Render behind Cloudflare for CDN and security.",
+      },
+      {
+        heading: "Tech Stack",
+        bullets: [
+          "Frontend — React.js",
+          "Backend — Node.js (RESTful APIs)",
+          "Database — Supabase",
+          "AI Services — Groq API (LLM)",
+          "Proctoring — Python (Computer Vision / YOLO)",
+          "Real-Time — WebSockets / Supabase",
+          "Deployment — Render + Cloudflare",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: vivaWorkflowAsset.url,
+        alt: "VivaAI end-to-end workflow",
+        caption: "End-to-end workflow — from sign up to test completion & results",
+      },
+      {
+        src: vivaSystemAsset.url,
+        alt: "VivaAI system architecture",
+        caption: "System architecture with proctoring & anti-cheating layers",
+      },
+      {
+        src: vivaStackAsset.url,
+        alt: "VivaAI tech stack and architecture",
+        caption: "Tech stack & system architecture overview",
+      },
     ],
     liveUrl: "https://viva-ai-proctor.lovable.app",
     detailsUrl: "https://viva-ai-proctor.lovable.app",
@@ -158,7 +289,7 @@ const skillGroups = [
     items: [
       { name: "Node.js / Express", level: 82 },
       { name: "MongoDB", level: 78 },
-      { name: "Supabase / Postgres", level: 80 },
+      { name: "Supabase", level: 80 },
       { name: "REST APIs & Auth", level: 82 },
     ],
   },
@@ -177,8 +308,8 @@ const skillGroups = [
 const learning = [
   "DSA in C++",
   "System Design basics",
-  "DevOps fundamentals",
-  "Advanced SQL & Postgres",
+  "DevOps fundamentals (learning next)",
+  "Advanced backend architecture",
 ];
 
 const experience = [
@@ -338,18 +469,12 @@ function Hero() {
                 Explore My Work
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border hairline px-6 py-3 text-sm text-foreground hover:bg-surface transition-colors"
-              >
-                Get in touch
-              </a>
             </div>
           </div>
 
           {/* Portrait */}
           <div className="md:col-span-5 order-1 md:order-2 flex justify-center md:justify-end">
-            <div className="relative">
+              <div className="relative flex flex-col items-center md:items-end">
               <div
                 aria-hidden
                 className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl"
@@ -363,7 +488,10 @@ function Hero() {
                   />
                 </div>
               </div>
-              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 md:left-auto md:right-3 md:translate-x-0 whitespace-nowrap rounded-full border hairline bg-background/95 backdrop-blur px-4 py-2 text-xs font-mono text-muted-foreground shadow-lg">
+              <div
+                data-hero-badge="cgpa"
+                className="relative mt-4 whitespace-nowrap rounded-full border hairline bg-background/95 backdrop-blur px-4 py-2 text-xs font-mono text-muted-foreground shadow-lg"
+              >
                 <span className="text-primary">●</span> VIT Pune · CGPA 8.98
               </div>
             </div>
@@ -418,9 +546,9 @@ function About() {
           <p>
             Right now I&apos;m deep into{" "}
             <span className="text-foreground">DSA with C++</span>, preparing for{" "}
-            <span className="text-foreground">SDE interviews</span> and picking
-            up <span className="text-foreground">DevOps fundamentals</span> to
-            round out my engineering craft.
+            <span className="text-foreground">SDE interviews</span>. I will be
+            learning <span className="text-foreground">DevOps fundamentals next</span>{" "}
+            — I&apos;m not claiming it as a current skill yet.
           </p>
           <p>
             I use AI tools — Claude, Gemini, Lovable, Cursor — daily. Not as a
@@ -529,8 +657,23 @@ function Projects() {
                     {p.description}
                   </p>
 
+                  <p className="text-foreground/85 leading-relaxed max-w-2xl">
+                    {p.longDescription}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {p.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="rounded-full border hairline bg-primary/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-primary font-mono"
+                      >
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+
                   <div className="flex flex-wrap gap-2 pt-2">
-                    {p.stack.map((s) => (
+                    {p.tech.map((s) => (
                       <span
                         key={s}
                         className="rounded-full border hairline bg-background/40 px-3 py-1 text-xs text-muted-foreground font-mono"
@@ -579,6 +722,60 @@ function Projects() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="md:col-span-12 border-t hairline pt-8 space-y-8">
+                  <div className="grid lg:grid-cols-3 gap-5">
+                    {p.sections.map((section) => (
+                      <section
+                        key={section.heading}
+                        className="rounded-2xl border hairline bg-background/35 p-5"
+                      >
+                        <h4 className="font-display text-2xl text-foreground">
+                          {section.heading}
+                        </h4>
+                        {section.body ? (
+                          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                            {section.body}
+                          </p>
+                        ) : null}
+                        {section.bullets ? (
+                          <ul className="mt-4 space-y-3">
+                            {section.bullets.map((bullet) => (
+                              <li
+                                key={bullet}
+                                className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
+                              >
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </section>
+                    ))}
+                  </div>
+
+                  {p.images.length > 0 ? (
+                    <div className="grid md:grid-cols-3 gap-5">
+                      {p.images.map((image) => (
+                        <figure
+                          key={image.src}
+                          className="overflow-hidden rounded-2xl border hairline bg-background/35"
+                        >
+                          <img
+                            src={image.src}
+                            alt={image.alt}
+                            loading="lazy"
+                            className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                          />
+                          <figcaption className="border-t hairline px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                            {image.caption}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </article>
