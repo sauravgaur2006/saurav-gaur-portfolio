@@ -488,7 +488,10 @@ function Hero() {
                   />
                 </div>
               </div>
-              <div className="relative mt-4 whitespace-nowrap rounded-full border hairline bg-background/95 backdrop-blur px-4 py-2 text-xs font-mono text-muted-foreground shadow-lg">
+              <div
+                data-hero-badge="cgpa"
+                className="relative mt-4 whitespace-nowrap rounded-full border hairline bg-background/95 backdrop-blur px-4 py-2 text-xs font-mono text-muted-foreground shadow-lg"
+              >
                 <span className="text-primary">●</span> VIT Pune · CGPA 8.98
               </div>
             </div>
@@ -544,7 +547,7 @@ function About() {
             Right now I&apos;m deep into{" "}
             <span className="text-foreground">DSA with C++</span>, preparing for{" "}
             <span className="text-foreground">SDE interviews</span>. I will be
-            learning <span className="text-foreground">DevOps fundamentals</span>
+            learning <span className="text-foreground">DevOps fundamentals</span>{" "}
             next — I&apos;m not claiming it as a current skill yet.
           </p>
           <p>
