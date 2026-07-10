@@ -543,9 +543,9 @@ function About() {
           <p>
             Right now I&apos;m deep into{" "}
             <span className="text-foreground">DSA with C++</span>, preparing for{" "}
-            <span className="text-foreground">SDE interviews</span> and picking
-            up <span className="text-foreground">DevOps fundamentals</span> to
-            round out my engineering craft.
+            <span className="text-foreground">SDE interviews</span>. I will be
+            learning <span className="text-foreground">DevOps fundamentals</span>
+            next — I&apos;m not claiming it as a current skill yet.
           </p>
           <p>
             I use AI tools — Claude, Gemini, Lovable, Cursor — daily. Not as a
@@ -654,6 +654,21 @@ function Projects() {
                     {p.description}
                   </p>
 
+                  <p className="text-foreground/85 leading-relaxed max-w-2xl">
+                    {p.longDescription}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {p.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="rounded-full border hairline bg-primary/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-primary font-mono"
+                      >
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+
                   <div className="flex flex-wrap gap-2 pt-2">
                     {p.tech.map((s) => (
                       <span
@@ -704,6 +719,60 @@ function Projects() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="md:col-span-12 border-t hairline pt-8 space-y-8">
+                  <div className="grid lg:grid-cols-3 gap-5">
+                    {p.sections.map((section) => (
+                      <section
+                        key={section.heading}
+                        className="rounded-2xl border hairline bg-background/35 p-5"
+                      >
+                        <h4 className="font-display text-2xl text-foreground">
+                          {section.heading}
+                        </h4>
+                        {section.body ? (
+                          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                            {section.body}
+                          </p>
+                        ) : null}
+                        {section.bullets ? (
+                          <ul className="mt-4 space-y-3">
+                            {section.bullets.map((bullet) => (
+                              <li
+                                key={bullet}
+                                className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
+                              >
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </section>
+                    ))}
+                  </div>
+
+                  {p.images.length > 0 ? (
+                    <div className="grid md:grid-cols-3 gap-5">
+                      {p.images.map((image) => (
+                        <figure
+                          key={image.src}
+                          className="overflow-hidden rounded-2xl border hairline bg-background/35"
+                        >
+                          <img
+                            src={image.src}
+                            alt={image.alt}
+                            loading="lazy"
+                            className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                          />
+                          <figcaption className="border-t hairline px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                            {image.caption}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </article>
