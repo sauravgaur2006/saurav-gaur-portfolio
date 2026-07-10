@@ -547,7 +547,7 @@ function About() {
             Right now I&apos;m deep into{" "}
             <span className="text-foreground">DSA with C++</span>, preparing for{" "}
             <span className="text-foreground">SDE interviews</span>. I will be
-            learning <span className="text-foreground">DevOps fundamentals next</span>
+            learning <span className="text-foreground">DevOps fundamentals next</span>{" "}
             — I&apos;m not claiming it as a current skill yet.
           </p>
           <p>
