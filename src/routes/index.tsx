@@ -92,39 +92,41 @@ const projects = [
   {
     featured: true,
     tag: "AI Student OS — Featured",
-    name: "FocusAI",
-    tagline: "An AI-powered focus & productivity companion for students",
+    name: "EduLink",
+    tagline: "A complete AI-powered student operating system",
     description:
-      "An end-to-end focus system for students featuring AI-planned deep-work sessions, distraction blocking, streak tracking and personalised nudges from an LLM. Built to make studying measurable, calm and honest.",
-    stack: ["React", "Node.js", "Express", "Supabase", "LLM APIs", "Tailwind"],
+      "An end-to-end platform for students featuring AI-powered timetable generation, doubt-solving, streak tracking, and real-time collaboration with role-based access. Built to make campus life measurable, connected and intelligent.",
+    stack: ["React", "Supabase", "Python", "Genetic Algorithms", "LLM APIs", "Tailwind"],
     features: [
-      "Adaptive focus timer with LLM coaching",
-      "Personalised session & goal planner",
-      "Distraction analytics and streak system",
-      "Reflection journal with AI-generated summaries",
-      "Role-based auth with Supabase (RLS)",
+      "Genetic Algorithm timetable engine",
+      "AI doubt-solving system with contextual answers",
+      "Streak & gamification system to build study habits",
+      "Role-based architecture (student / faculty / admin)",
+      "Real-time sync across devices via Supabase",
+      "Collaborative study rooms and notes sharing",
     ],
-    liveUrl: GITHUB,
-    detailsUrl: GITHUB,
+    liveUrl: "https://edulink-connect.vercel.app",
+    detailsUrl: "https://edulink-connect.vercel.app",
     icon: Target,
   },
   {
     featured: true,
     tag: "AI Interview Prep — Featured",
     name: "VivaAI",
-    tagline: "An AI-driven viva & interview preparation platform",
+    tagline: "An AI-driven viva & interview preparation platform with proctoring",
     description:
-      "A conversational viva simulator that generates subject-aware questions, evaluates spoken answers in real time and returns structured feedback on clarity, depth and correctness. Designed to feel like a demanding but fair examiner.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "LLM APIs", "Tailwind"],
+      "A conversational viva simulator that generates subject-aware questions, evaluates spoken answers in real time and returns structured feedback on clarity, depth and correctness. Includes an AI proctor to keep sessions honest — designed to feel like a demanding but fair examiner.",
+    stack: ["React", "Node.js", "Supabase", "LLM APIs", "Web Speech API", "Tailwind"],
     features: [
       "Subject-aware AI question generation",
       "Real-time answer evaluation & scoring",
       "Voice-first Q&A conversation flow",
+      "AI proctoring with tab-switch & focus tracking",
       "Detailed session reports with weak-area drills",
       "History & progress tracking per subject",
     ],
-    liveUrl: GITHUB,
-    detailsUrl: GITHUB,
+    liveUrl: "https://viva-ai-proctor.lovable.app",
+    detailsUrl: "https://viva-ai-proctor.lovable.app",
     icon: Brain,
   },
 ];
@@ -271,13 +273,7 @@ function Nav() {
             </a>
           ))}
         </nav>
-        <a
-          href={`mailto:${EMAIL}`}
-          className="group inline-flex items-center gap-2 rounded-full border hairline px-4 py-2 text-xs uppercase tracking-widest text-foreground hover:bg-surface transition-colors"
-        >
-          Contact
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+        <div className="w-16 md:w-24" aria-hidden />
       </div>
     </header>
   );
@@ -367,7 +363,7 @@ function Hero() {
                   />
                 </div>
               </div>
-              <div className="absolute -bottom-4 -left-4 rounded-full border hairline bg-background/80 backdrop-blur px-4 py-2 text-xs font-mono text-muted-foreground">
+              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 md:left-auto md:right-3 md:translate-x-0 whitespace-nowrap rounded-full border hairline bg-background/95 backdrop-blur px-4 py-2 text-xs font-mono text-muted-foreground shadow-lg">
                 <span className="text-primary">●</span> VIT Pune · CGPA 8.98
               </div>
             </div>
