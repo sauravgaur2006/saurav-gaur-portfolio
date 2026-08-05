@@ -16,10 +16,10 @@ import {
   Rocket,
   Target,
 } from "lucide-react";
-import sauravAsset from "@/assets/saurav.png.asset.json";
-import vivaWorkflowAsset from "@/assets/vivaai-workflow.png.asset.json";
-import vivaSystemAsset from "@/assets/vivaai-system-architecture.png.asset.json";
-import vivaStackAsset from "@/assets/vivaai-tech-stack.png.asset.json";
+const sauravAsset = { url: "/images/saurav.png" };
+const vivaWorkflowAsset = { url: "/images/vivaai-workflow.png" };
+const vivaSystemAsset = { url: "/images/vivaai-system-architecture.png" };
+const vivaStackAsset = { url: "/images/vivaai-tech-stack.png" };
 
 export const Route = createFileRoute("/")({
   head: () => ({
