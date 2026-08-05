@@ -542,12 +542,12 @@ function SectionLabel({
   index: string;
 }) {
   return (
-    <div className="mb-14 flex items-baseline justify-between gap-8 border-b hairline pb-6">
+    <div className="mb-10 sm:mb-14 flex items-baseline justify-between gap-6 sm:gap-8 border-b hairline pb-5 sm:pb-6">
       <div>
         <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
           {eyebrow}
         </div>
-        <h2 className="font-display mt-3 text-4xl md:text-6xl">{title}</h2>
+        <h2 className="font-display mt-3 text-3xl sm:text-4xl md:text-6xl">{title}</h2>
       </div>
       <div className="hidden md:block text-xs text-muted-foreground font-mono">
         — {index}
@@ -558,13 +558,13 @@ function SectionLabel({
 
 function About() {
   return (
-    <section id="about" className="py-24 md:py-32">
+    <section id="about" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="The Journey"
         title="About me."
         index="01"
       />
-      <div className="grid md:grid-cols-12 gap-12">
+      <div className="grid md:grid-cols-12 gap-10 md:gap-12">
         <div className="md:col-span-5 space-y-6 text-lg leading-relaxed text-muted-foreground">
           <p>
             I&apos;m Saurav — a first-principles thinker who loves turning ideas
@@ -595,16 +595,16 @@ function About() {
 
         {/* Timeline */}
         <div className="md:col-span-7">
-          <ol className="relative border-l hairline pl-8 space-y-10">
+          <ol className="relative border-l hairline pl-6 sm:pl-8 space-y-8 sm:space-y-10">
             {timeline.map((t) => (
               <li key={t.title} className="relative">
-                <span className="absolute -left-[37px] top-2 flex h-4 w-4 items-center justify-center rounded-full bg-background border hairline">
+                <span className="absolute -left-[29px] sm:-left-[37px] top-2 flex h-4 w-4 items-center justify-center rounded-full bg-background border hairline">
                   <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_var(--color-primary)]" />
                 </span>
                 <div className="text-xs uppercase tracking-[0.25em] text-primary font-mono">
                   {t.year}
                 </div>
-                <h3 className="font-display text-2xl md:text-3xl mt-1">
+                <h3 className="font-display text-xl sm:text-2xl md:text-3xl mt-1">
                   {t.title}
                 </h3>
                 <p className="text-muted-foreground mt-2 max-w-xl">
@@ -632,7 +632,7 @@ function StatCard({ k, v }: { k: string; v: string }) {
 
 function Projects() {
   return (
-    <section id="projects" className="py-24 md:py-32">
+    <section id="projects" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="What I've built"
         title="Systems, not projects."
@@ -656,7 +656,7 @@ function Projects() {
                 className="pointer-events-none absolute -left-32 -bottom-32 h-80 w-80 rounded-full bg-primary/5 blur-3xl"
               />
 
-              <div className="relative grid md:grid-cols-12 gap-10 p-8 md:p-12">
+              <div className="relative grid md:grid-cols-12 gap-8 md:gap-10 p-5 sm:p-8 md:p-12">
                 {/* Left */}
                 <div className="md:col-span-7 space-y-6">
                   <div className="flex items-center gap-3">
@@ -673,7 +673,7 @@ function Projects() {
                       <Icon className="h-6 w-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-display text-5xl md:text-6xl leading-none">
+                      <h3 className="font-display text-[clamp(2.25rem,9vw,3.75rem)] leading-none break-words">
                         {p.name}
                         <span className="text-primary">.</span>
                       </h3>
@@ -755,7 +755,7 @@ function Projects() {
                 </div>
 
                 <div className="md:col-span-12 border-t hairline pt-8 space-y-8">
-                  <div className="grid lg:grid-cols-3 gap-5">
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                     {p.sections.map((section) => (
                       <section
                         key={section.heading}
@@ -787,7 +787,7 @@ function Projects() {
                   </div>
 
                   {p.images.length > 0 ? (
-                    <div className="grid md:grid-cols-3 gap-5">
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                       {p.images.map((image) => (
                         <figure
                           key={image.src}
@@ -818,19 +818,19 @@ function Projects() {
 
 function Skills() {
   return (
-    <section id="skills" className="py-24 md:py-32">
+    <section id="skills" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="Tech Arsenal"
         title="Skills & tools."
         index="03"
       />
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
         {skillGroups.map((g) => {
           const Icon = g.icon;
           return (
             <div
               key={g.label}
-              className="group rounded-2xl border hairline bg-surface/40 p-7 hover:bg-surface transition-colors"
+              className="group rounded-2xl border hairline bg-surface/40 p-5 sm:p-7 hover:bg-surface transition-colors"
             >
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border hairline bg-background/50">
@@ -863,7 +863,7 @@ function Skills() {
         })}
       </div>
 
-      <div className="mt-10 rounded-2xl border hairline bg-surface/40 p-7">
+      <div className="mt-10 rounded-2xl border hairline bg-surface/40 p-5 sm:p-7">
         <div className="text-xs uppercase tracking-[0.28em] text-muted-foreground mb-4">
           Currently learning
         </div>
@@ -884,19 +884,19 @@ function Skills() {
 
 function Experience() {
   return (
-    <section id="experience" className="py-24 md:py-32">
+    <section id="experience" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="Impact & Activities"
         title="Experience."
         index="04"
       />
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {experience.map((e) => {
           const Icon = e.icon;
           return (
             <div
               key={e.title}
-              className="rounded-2xl border hairline bg-surface/40 p-7 hover:bg-surface transition-colors"
+              className="rounded-2xl border hairline bg-surface/40 p-5 sm:p-7 hover:bg-surface transition-colors"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border hairline bg-background/50 mb-5">
                 <Icon className="h-5 w-5 text-primary" />
@@ -953,17 +953,17 @@ function Experience() {
 
 function Beyond() {
   return (
-    <section id="beyond" className="py-24 md:py-32">
+    <section id="beyond" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="Beyond Code"
         title="Off the keyboard."
         index="05"
       />
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {beyond.map((b) => (
           <div
             key={b.title}
-            className="rounded-2xl border hairline bg-surface/40 p-8 hover:bg-surface transition-colors"
+            className="rounded-2xl border hairline bg-surface/40 p-6 sm:p-8 hover:bg-surface transition-colors"
           >
             <div className="font-display text-3xl">{b.title}</div>
             <div className="text-xs font-mono text-primary mt-1">{b.meta}</div>
@@ -979,8 +979,8 @@ function Beyond() {
 
 function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-32">
-      <div className="relative overflow-hidden rounded-3xl border hairline bg-surface p-10 md:p-16">
+    <section id="contact" className="py-16 sm:py-24 md:py-32">
+      <div className="relative overflow-hidden rounded-3xl border hairline bg-surface p-6 sm:p-10 md:p-16">
         <div
           aria-hidden
           className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-primary/15 blur-3xl"
@@ -993,7 +993,7 @@ function Contact() {
           <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
             Let&apos;s connect
           </div>
-          <h2 className="font-display text-5xl md:text-7xl mt-4 max-w-3xl">
+          <h2 className="font-display text-[clamp(2.25rem,8vw,4.5rem)] mt-4 max-w-3xl">
             Ready to build something{" "}
             <span className="italic text-primary">meaningful.</span>
           </h2>
@@ -1001,7 +1001,7 @@ function Contact() {
             Open to SDE roles, internships and interesting collaborations. The
             fastest way to reach me is email.
           </p>
-          <div className="mt-10 grid sm:grid-cols-3 gap-4">
+          <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <ContactCard
               icon={<Mail className="h-4 w-4" />}
               label="Email"
@@ -1059,7 +1059,7 @@ function ContactCard({
 function Footer() {
   return (
     <footer className="border-t hairline mt-10">
-      <div className="mx-auto max-w-6xl px-6 md:px-10 py-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-10 py-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
         <div>© {new Date().getFullYear()} Saurav Gaur. Crafted in Pune.</div>
         <div className="font-mono">MERN · DSA · AI-native</div>
       </div>
