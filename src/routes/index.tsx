@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import * as React from "react";
 import {
   ArrowUpRight,
   Github,
@@ -15,6 +16,8 @@ import {
   Users,
   Rocket,
   Target,
+  Menu,
+  X,
 } from "lucide-react";
 const sauravAsset = { url: "/images/saurav.png" };
 const vivaWorkflowAsset = { url: "/images/vivaai-workflow.png" };
@@ -366,7 +369,7 @@ function Portfolio() {
       <Nav />
       <main>
         <Hero />
-        <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10">
           <About />
           <Projects />
           <Skills />
@@ -381,18 +384,19 @@ function Portfolio() {
 }
 
 function Nav() {
+  const [open, setOpen] = React.useState(false);
   return (
     <header className="sticky top-0 z-40 border-b hairline backdrop-blur-xl bg-background/70">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 sm:px-6 sm:py-4 md:px-10">
         <a
           href="#top"
-          className="flex items-center gap-2 text-sm tracking-widest uppercase"
+          className="flex min-w-0 items-center gap-2 text-xs sm:text-sm tracking-widest uppercase"
         >
-          <span className="inline-block h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
-          <span className="text-muted-foreground">Saurav</span>
-          <span className="text-foreground">Gaur</span>
+          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
+          <span className="truncate text-muted-foreground">Saurav</span>
+          <span className="truncate text-foreground">Gaur</span>
         </a>
-        <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm text-muted-foreground">
           {nav.map((n) => (
             <a
               key={n.href}
@@ -404,32 +408,57 @@ function Nav() {
             </a>
           ))}
         </nav>
-        <div className="w-16 md:w-24" aria-hidden />
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="md:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border hairline bg-background/60 text-foreground"
+        >
+          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </div>
+      {open ? (
+        <nav className="md:hidden border-t hairline bg-background/95 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6">
+            {nav.map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                onClick={() => setOpen(false)}
+                className="border-b hairline py-3 text-sm text-muted-foreground last:border-b-0 hover:text-foreground transition-colors"
+              >
+                {n.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      ) : null}
     </header>
   );
 }
+
 
 function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32"
+      className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24 md:pt-24 md:pb-32"
     >
       {/* Ambient orbs */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-primary/15 blur-[120px]"
+        className="pointer-events-none absolute -top-40 -left-40 h-[320px] w-[320px] md:h-[520px] md:w-[520px] rounded-full bg-primary/15 blur-[120px]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-40 right-0 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[100px]"
+        className="pointer-events-none absolute top-40 right-0 h-[260px] w-[260px] md:h-[420px] md:w-[420px] rounded-full bg-primary/10 blur-[100px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-6 md:px-10">
-        <div className="grid md:grid-cols-12 gap-12 items-center">
-          <div className="md:col-span-7 order-2 md:order-1">
-            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-muted-foreground">
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10">
+        <div className="grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+          <div className="md:col-span-7 order-2 md:order-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] sm:text-xs uppercase tracking-[0.24em] sm:tracking-[0.28em] text-muted-foreground">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
@@ -441,30 +470,30 @@ function Hero() {
               </span>
             </div>
 
-            <p className="mt-8 text-2xl md:text-3xl font-display text-muted-foreground">
+            <p className="mt-6 sm:mt-8 text-xl sm:text-2xl md:text-3xl font-display text-muted-foreground">
               Hi, I&apos;m
             </p>
-            <h1 className="font-display mt-2 text-[15vw] leading-[0.9] md:text-[7.5rem] tracking-tight">
+            <h1 className="font-display mt-2 text-[clamp(3rem,13vw,7.5rem)] leading-[0.9] tracking-tight break-words">
               Saurav
               <br />
               <span className="italic text-primary">Gaur.</span>
             </h1>
 
-            <p className="mt-6 text-xs uppercase tracking-[0.28em] text-muted-foreground">
+            <p className="mt-5 sm:mt-6 text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-muted-foreground">
               Full-Stack Developer · AI-Native Builder · SDE in the making
             </p>
 
-            <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
+            <p className="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
               Building AI-powered products with the{" "}
               <span className="text-foreground">MERN stack</span>, learning{" "}
               <span className="text-foreground">DSA in C++</span>, and shipping
               small, useful software with modern AI tooling.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-8 sm:mt-10 flex flex-wrap gap-3">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition-all shadow-[0_10px_40px_-10px_var(--color-primary)]"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 sm:px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition-all shadow-[0_10px_40px_-10px_var(--color-primary)]"
               >
                 Explore My Work
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -474,23 +503,23 @@ function Hero() {
 
           {/* Portrait */}
           <div className="md:col-span-5 order-1 md:order-2 flex justify-center md:justify-end">
-              <div className="relative flex flex-col items-center md:items-end">
+            <div className="relative flex w-full max-w-[280px] sm:max-w-[320px] md:max-w-none flex-col items-center md:items-end">
               <div
                 aria-hidden
-                className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl"
+                className="absolute -inset-4 sm:-inset-6 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl"
               />
-              <div className="relative rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/60 via-primary/20 to-transparent">
+              <div className="relative w-full rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/60 via-primary/20 to-transparent">
                 <div className="rounded-[1.65rem] overflow-hidden bg-surface">
                   <img
                     src={sauravAsset.url}
                     alt="Saurav Gaur — Full Stack Developer"
-                    className="h-[380px] w-[320px] md:h-[440px] md:w-[360px] object-cover"
+                    className="aspect-[4/5] w-full object-cover md:h-[440px] md:w-[360px]"
                   />
                 </div>
               </div>
               <div
                 data-hero-badge="cgpa"
-                className="relative mt-4 whitespace-nowrap rounded-full border hairline bg-background/95 backdrop-blur px-4 py-2 text-xs font-mono text-muted-foreground shadow-lg"
+                className="relative mt-4 max-w-full truncate rounded-full border hairline bg-background/95 backdrop-blur px-4 py-2 text-[11px] sm:text-xs font-mono text-muted-foreground shadow-lg"
               >
                 <span className="text-primary">●</span> VIT Pune · CGPA 8.98
               </div>
@@ -499,6 +528,7 @@ function Hero() {
         </div>
       </div>
     </section>
+
   );
 }
 
@@ -512,12 +542,12 @@ function SectionLabel({
   index: string;
 }) {
   return (
-    <div className="mb-14 flex items-baseline justify-between gap-8 border-b hairline pb-6">
+    <div className="mb-10 sm:mb-14 flex items-baseline justify-between gap-6 sm:gap-8 border-b hairline pb-5 sm:pb-6">
       <div>
         <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
           {eyebrow}
         </div>
-        <h2 className="font-display mt-3 text-4xl md:text-6xl">{title}</h2>
+        <h2 className="font-display mt-3 text-3xl sm:text-4xl md:text-6xl">{title}</h2>
       </div>
       <div className="hidden md:block text-xs text-muted-foreground font-mono">
         — {index}
@@ -528,13 +558,13 @@ function SectionLabel({
 
 function About() {
   return (
-    <section id="about" className="py-24 md:py-32">
+    <section id="about" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="The Journey"
         title="About me."
         index="01"
       />
-      <div className="grid md:grid-cols-12 gap-12">
+      <div className="grid md:grid-cols-12 gap-10 md:gap-12">
         <div className="md:col-span-5 space-y-6 text-lg leading-relaxed text-muted-foreground">
           <p>
             I&apos;m Saurav — a first-principles thinker who loves turning ideas
@@ -565,16 +595,16 @@ function About() {
 
         {/* Timeline */}
         <div className="md:col-span-7">
-          <ol className="relative border-l hairline pl-8 space-y-10">
+          <ol className="relative border-l hairline pl-6 sm:pl-8 space-y-8 sm:space-y-10">
             {timeline.map((t) => (
               <li key={t.title} className="relative">
-                <span className="absolute -left-[37px] top-2 flex h-4 w-4 items-center justify-center rounded-full bg-background border hairline">
+                <span className="absolute -left-[29px] sm:-left-[37px] top-2 flex h-4 w-4 items-center justify-center rounded-full bg-background border hairline">
                   <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_var(--color-primary)]" />
                 </span>
                 <div className="text-xs uppercase tracking-[0.25em] text-primary font-mono">
                   {t.year}
                 </div>
-                <h3 className="font-display text-2xl md:text-3xl mt-1">
+                <h3 className="font-display text-xl sm:text-2xl md:text-3xl mt-1">
                   {t.title}
                 </h3>
                 <p className="text-muted-foreground mt-2 max-w-xl">
@@ -602,7 +632,7 @@ function StatCard({ k, v }: { k: string; v: string }) {
 
 function Projects() {
   return (
-    <section id="projects" className="py-24 md:py-32">
+    <section id="projects" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="What I've built"
         title="Systems, not projects."
@@ -626,7 +656,7 @@ function Projects() {
                 className="pointer-events-none absolute -left-32 -bottom-32 h-80 w-80 rounded-full bg-primary/5 blur-3xl"
               />
 
-              <div className="relative grid md:grid-cols-12 gap-10 p-8 md:p-12">
+              <div className="relative grid md:grid-cols-12 gap-8 md:gap-10 p-5 sm:p-8 md:p-12">
                 {/* Left */}
                 <div className="md:col-span-7 space-y-6">
                   <div className="flex items-center gap-3">
@@ -643,7 +673,7 @@ function Projects() {
                       <Icon className="h-6 w-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-display text-5xl md:text-6xl leading-none">
+                      <h3 className="font-display text-[clamp(2.25rem,9vw,3.75rem)] leading-none break-words">
                         {p.name}
                         <span className="text-primary">.</span>
                       </h3>
@@ -725,7 +755,7 @@ function Projects() {
                 </div>
 
                 <div className="md:col-span-12 border-t hairline pt-8 space-y-8">
-                  <div className="grid lg:grid-cols-3 gap-5">
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                     {p.sections.map((section) => (
                       <section
                         key={section.heading}
@@ -757,7 +787,7 @@ function Projects() {
                   </div>
 
                   {p.images.length > 0 ? (
-                    <div className="grid md:grid-cols-3 gap-5">
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                       {p.images.map((image) => (
                         <figure
                           key={image.src}
@@ -788,19 +818,19 @@ function Projects() {
 
 function Skills() {
   return (
-    <section id="skills" className="py-24 md:py-32">
+    <section id="skills" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="Tech Arsenal"
         title="Skills & tools."
         index="03"
       />
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
         {skillGroups.map((g) => {
           const Icon = g.icon;
           return (
             <div
               key={g.label}
-              className="group rounded-2xl border hairline bg-surface/40 p-7 hover:bg-surface transition-colors"
+              className="group rounded-2xl border hairline bg-surface/40 p-5 sm:p-7 hover:bg-surface transition-colors"
             >
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border hairline bg-background/50">
@@ -833,7 +863,7 @@ function Skills() {
         })}
       </div>
 
-      <div className="mt-10 rounded-2xl border hairline bg-surface/40 p-7">
+      <div className="mt-10 rounded-2xl border hairline bg-surface/40 p-5 sm:p-7">
         <div className="text-xs uppercase tracking-[0.28em] text-muted-foreground mb-4">
           Currently learning
         </div>
@@ -854,19 +884,19 @@ function Skills() {
 
 function Experience() {
   return (
-    <section id="experience" className="py-24 md:py-32">
+    <section id="experience" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="Impact & Activities"
         title="Experience."
         index="04"
       />
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {experience.map((e) => {
           const Icon = e.icon;
           return (
             <div
               key={e.title}
-              className="rounded-2xl border hairline bg-surface/40 p-7 hover:bg-surface transition-colors"
+              className="rounded-2xl border hairline bg-surface/40 p-5 sm:p-7 hover:bg-surface transition-colors"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border hairline bg-background/50 mb-5">
                 <Icon className="h-5 w-5 text-primary" />
@@ -923,17 +953,17 @@ function Experience() {
 
 function Beyond() {
   return (
-    <section id="beyond" className="py-24 md:py-32">
+    <section id="beyond" className="py-16 sm:py-24 md:py-32">
       <SectionLabel
         eyebrow="Beyond Code"
         title="Off the keyboard."
         index="05"
       />
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {beyond.map((b) => (
           <div
             key={b.title}
-            className="rounded-2xl border hairline bg-surface/40 p-8 hover:bg-surface transition-colors"
+            className="rounded-2xl border hairline bg-surface/40 p-6 sm:p-8 hover:bg-surface transition-colors"
           >
             <div className="font-display text-3xl">{b.title}</div>
             <div className="text-xs font-mono text-primary mt-1">{b.meta}</div>
@@ -949,8 +979,8 @@ function Beyond() {
 
 function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-32">
-      <div className="relative overflow-hidden rounded-3xl border hairline bg-surface p-10 md:p-16">
+    <section id="contact" className="py-16 sm:py-24 md:py-32">
+      <div className="relative overflow-hidden rounded-3xl border hairline bg-surface p-6 sm:p-10 md:p-16">
         <div
           aria-hidden
           className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-primary/15 blur-3xl"
@@ -963,7 +993,7 @@ function Contact() {
           <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
             Let&apos;s connect
           </div>
-          <h2 className="font-display text-5xl md:text-7xl mt-4 max-w-3xl">
+          <h2 className="font-display text-[clamp(2.25rem,8vw,4.5rem)] mt-4 max-w-3xl">
             Ready to build something{" "}
             <span className="italic text-primary">meaningful.</span>
           </h2>
@@ -971,7 +1001,7 @@ function Contact() {
             Open to SDE roles, internships and interesting collaborations. The
             fastest way to reach me is email.
           </p>
-          <div className="mt-10 grid sm:grid-cols-3 gap-4">
+          <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <ContactCard
               icon={<Mail className="h-4 w-4" />}
               label="Email"
@@ -1029,7 +1059,7 @@ function ContactCard({
 function Footer() {
   return (
     <footer className="border-t hairline mt-10">
-      <div className="mx-auto max-w-6xl px-6 md:px-10 py-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-10 py-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
         <div>© {new Date().getFullYear()} Saurav Gaur. Crafted in Pune.</div>
         <div className="font-mono">MERN · DSA · AI-native</div>
       </div>
