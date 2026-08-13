@@ -1,6 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
 import {
+  SmoothScroll,
+  ScrollProgress,
+  CursorGlow,
+  Reveal,
+  Tilt,
+  Magnetic,
+  Parallax,
+} from "@/components/motion";
+import {
   ArrowUpRight,
   Github,
   Linkedin,
@@ -366,6 +375,9 @@ const beyond = [
 function Portfolio() {
   return (
     <div className="min-h-screen grain">
+      <SmoothScroll />
+      <ScrollProgress />
+      <CursorGlow />
       <Nav />
       <main>
         <Hero />
@@ -448,17 +460,17 @@ function Hero() {
       {/* Ambient orbs */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -left-40 h-[320px] w-[320px] md:h-[520px] md:w-[520px] rounded-full bg-primary/15 blur-[120px]"
+        className="float-slow pointer-events-none absolute -top-40 -left-40 h-[320px] w-[320px] md:h-[520px] md:w-[520px] rounded-full bg-primary/15 blur-[120px]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-40 right-0 h-[260px] w-[260px] md:h-[420px] md:w-[420px] rounded-full bg-primary/10 blur-[100px]"
+        className="float-slower pointer-events-none absolute top-40 right-0 h-[260px] w-[260px] md:h-[420px] md:w-[420px] rounded-full bg-primary/10 blur-[100px]"
       />
 
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10">
         <div className="grid md:grid-cols-12 gap-10 md:gap-12 items-center">
           <div className="md:col-span-7 order-2 md:order-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] sm:text-xs uppercase tracking-[0.24em] sm:tracking-[0.28em] text-muted-foreground">
+            <Reveal delay={0} className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] sm:text-xs uppercase tracking-[0.24em] sm:tracking-[0.28em] text-muted-foreground">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
@@ -468,37 +480,39 @@ function Hero() {
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-3 w-3" /> Pune, India
               </span>
-            </div>
+            </Reveal>
 
-            <p className="mt-6 sm:mt-8 text-xl sm:text-2xl md:text-3xl font-display text-muted-foreground">
+            <Reveal as="p" delay={80} className="mt-6 sm:mt-8 text-xl sm:text-2xl md:text-3xl font-display text-muted-foreground">
               Hi, I&apos;m
-            </p>
-            <h1 className="font-display mt-2 text-[clamp(3rem,13vw,7.5rem)] leading-[0.9] tracking-tight break-words">
+            </Reveal>
+            <Reveal as="h1" delay={140} variant="blur" className="font-display mt-2 text-[clamp(3rem,13vw,7.5rem)] leading-[0.9] tracking-tight break-words">
               Saurav
               <br />
               <span className="italic text-primary">Gaur.</span>
-            </h1>
+            </Reveal>
 
-            <p className="mt-5 sm:mt-6 text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-muted-foreground">
+            <Reveal as="p" delay={220} className="mt-5 sm:mt-6 text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-muted-foreground">
               Full-Stack Developer · AI-Native Builder · SDE in the making
-            </p>
+            </Reveal>
 
-            <p className="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
+            <Reveal as="p" delay={300} className="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
               Building AI-powered products with the{" "}
               <span className="text-foreground">MERN stack</span>, learning{" "}
               <span className="text-foreground">DSA in C++</span>, and shipping
               small, useful software with modern AI tooling.
-            </p>
+            </Reveal>
 
-            <div className="mt-8 sm:mt-10 flex flex-wrap gap-3">
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 sm:px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition-all shadow-[0_10px_40px_-10px_var(--color-primary)]"
-              >
-                Explore My Work
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </div>
+            <Reveal delay={380} className="mt-8 sm:mt-10 flex flex-wrap gap-3">
+              <Magnetic strength={0.25}>
+                <a
+                  href="#projects"
+                  className="group shine press inline-flex items-center gap-2 rounded-full bg-primary px-5 sm:px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-95 transition-all shadow-[0_10px_40px_-10px_var(--color-primary)]"
+                >
+                  Explore My Work
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </Magnetic>
+            </Reveal>
           </div>
 
           {/* Portrait */}
@@ -508,15 +522,19 @@ function Hero() {
                 aria-hidden
                 className="absolute -inset-4 sm:-inset-6 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl"
               />
-              <div className="relative w-full md:w-[360px] rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/60 via-primary/20 to-transparent">
-                <div className="rounded-[1.65rem] overflow-hidden bg-surface">
-                  <img
-                    src={sauravAsset.url}
-                    alt="Saurav Gaur — Full Stack Developer"
-                    className="block h-full w-full aspect-[4/5] object-cover object-[50%_25%]"
-                  />
-                </div>
-              </div>
+              <Parallax speed={0.06} className="relative w-full md:w-[360px]">
+                <Tilt max={9} className="rounded-[1.75rem]">
+                  <div className="relative w-full rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/60 via-primary/20 to-transparent shadow-[0_40px_90px_-40px_var(--color-primary)]">
+                    <div className="rounded-[1.65rem] overflow-hidden bg-surface">
+                      <img
+                        src={sauravAsset.url}
+                        alt="Saurav Gaur — Full Stack Developer"
+                        className="block h-full w-full aspect-[4/5] object-cover object-[50%_25%] transition-transform duration-700 hover:scale-[1.04]"
+                      />
+                    </div>
+                  </div>
+                </Tilt>
+              </Parallax>
 
               <div
                 data-hero-badge="cgpa"
@@ -543,7 +561,7 @@ function SectionLabel({
   index: string;
 }) {
   return (
-    <div className="mb-10 sm:mb-14 flex items-baseline justify-between gap-6 sm:gap-8 border-b hairline pb-5 sm:pb-6">
+    <Reveal variant="blur" className="mb-10 sm:mb-14 flex items-baseline justify-between gap-6 sm:gap-8 border-b hairline pb-5 sm:pb-6">
       <div>
         <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
           {eyebrow}
@@ -553,7 +571,7 @@ function SectionLabel({
       <div className="hidden md:block text-xs text-muted-foreground font-mono">
         — {index}
       </div>
-    </div>
+    </Reveal>
   );
 }
 
@@ -622,7 +640,7 @@ function About() {
 
 function StatCard({ k, v }: { k: string; v: string }) {
   return (
-    <div className="rounded-xl border hairline bg-surface/60 px-4 py-3">
+    <div className="lift rounded-xl border hairline bg-surface/60 px-4 py-3 hover:border-primary/40">
       <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
         {k}
       </div>
@@ -643,9 +661,10 @@ function Projects() {
         {projects.map((p, i) => {
           const Icon = p.icon;
           return (
+            <Reveal key={p.name} variant="scale" delay={i * 80}>
+            <Tilt max={3} className="rounded-3xl">
             <article
-              key={p.name}
-              className="group relative overflow-hidden rounded-3xl border hairline bg-surface/40 hover:bg-surface transition-all duration-500"
+              className="group lift relative overflow-hidden rounded-3xl border hairline bg-surface/40 hover:bg-surface transition-all duration-500"
             >
               {/* Glow */}
               <div
@@ -719,7 +738,7 @@ function Projects() {
                       href={p.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="group/btn inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
+                      className="group/btn shine press inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
                     >
                       View Project
                       <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
@@ -728,7 +747,7 @@ function Projects() {
                       href={p.detailsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border hairline px-5 py-2.5 text-sm text-foreground hover:bg-background/40 transition-colors"
+                      className="press inline-flex items-center gap-2 rounded-full border hairline px-5 py-2.5 text-sm text-foreground hover:bg-background/40 hover:border-primary/50 transition-colors"
                     >
                       View Details
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1044,7 +1063,7 @@ function ContactCard({
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className="group flex items-center justify-between rounded-2xl border hairline bg-background/40 px-5 py-4 hover:bg-background transition-colors"
+      className="group lift press shine flex items-center justify-between rounded-2xl border hairline bg-background/40 px-5 py-4 hover:bg-background hover:border-primary/40"
     >
       <div className="min-w-0">
         <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground flex items-center gap-2">
