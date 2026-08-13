@@ -508,15 +508,16 @@ function Hero() {
                 aria-hidden
                 className="absolute -inset-4 sm:-inset-6 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl"
               />
-              <div className="relative w-full rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/60 via-primary/20 to-transparent">
+              <div className="relative w-full md:w-[360px] rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/60 via-primary/20 to-transparent">
                 <div className="rounded-[1.65rem] overflow-hidden bg-surface">
                   <img
                     src={sauravAsset.url}
                     alt="Saurav Gaur — Full Stack Developer"
-                    className="aspect-[4/5] w-full object-cover md:h-[440px] md:w-[360px]"
+                    className="block h-full w-full aspect-[4/5] object-cover object-[50%_25%]"
                   />
                 </div>
               </div>
+
               <div
                 data-hero-badge="cgpa"
                 className="relative mt-4 max-w-full truncate rounded-full border hairline bg-background/95 backdrop-blur px-4 py-2 text-[11px] sm:text-xs font-mono text-muted-foreground shadow-lg"
