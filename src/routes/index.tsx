@@ -8,6 +8,11 @@ import {
   Tilt,
   Magnetic,
   Parallax,
+  ParticleField,
+  SplitText,
+  ScrollTilt,
+  Marquee3D,
+  Counter,
 } from "@/components/motion";
 import {
   ArrowUpRight,
@@ -374,13 +379,15 @@ const beyond = [
 
 function Portfolio() {
   return (
-    <div className="min-h-screen grain">
+    <div className="relative min-h-screen grain">
       <SmoothScroll />
       <ScrollProgress />
       <CursorGlow />
+      <ParticleField density={95} />
       <Nav />
-      <main>
+      <main className="relative z-10">
         <Hero />
+        <MarqueeStrip />
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10">
           <About />
           <Projects />
@@ -450,6 +457,26 @@ function Nav() {
   );
 }
 
+function MarqueeStrip() {
+  return (
+    <div className="relative z-10 border-y hairline bg-background/40 py-6 sm:py-8 backdrop-blur-sm">
+      <Marquee3D
+        items={[
+          "MERN Stack",
+          "React",
+          "Node.js",
+          "MongoDB",
+          "Supabase",
+          "C++ · DSA",
+          "Python",
+          "AI-Native",
+          "TypeScript",
+        ]}
+        speed={44}
+      />
+    </div>
+  );
+}
 
 function Hero() {
   return (
@@ -485,11 +512,13 @@ function Hero() {
             <Reveal as="p" delay={80} className="mt-6 sm:mt-8 text-xl sm:text-2xl md:text-3xl font-display text-muted-foreground">
               Hi, I&apos;m
             </Reveal>
-            <Reveal as="h1" delay={140} variant="blur" className="font-display mt-2 text-[clamp(3rem,13vw,7.5rem)] leading-[0.9] tracking-tight break-words">
-              Saurav
+            <h1 className="font-display mt-2 text-[clamp(3rem,13vw,7.5rem)] leading-[0.9] tracking-tight break-words">
+              <SplitText text="Saurav" delay={140} />
               <br />
-              <span className="italic text-primary">Gaur.</span>
-            </Reveal>
+              <span className="italic text-primary">
+                <SplitText text="Gaur." delay={420} />
+              </span>
+            </h1>
 
             <Reveal as="p" delay={220} className="mt-5 sm:mt-6 text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-muted-foreground">
               Full-Stack Developer · AI-Native Builder · SDE in the making
