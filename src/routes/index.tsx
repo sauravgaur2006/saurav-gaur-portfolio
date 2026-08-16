@@ -8,6 +8,11 @@ import {
   Tilt,
   Magnetic,
   Parallax,
+  ParticleField,
+  SplitText,
+  ScrollTilt,
+  Marquee3D,
+  Counter,
 } from "@/components/motion";
 import {
   ArrowUpRight,
