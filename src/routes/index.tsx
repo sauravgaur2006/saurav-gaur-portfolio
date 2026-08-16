@@ -457,6 +457,26 @@ function Nav() {
   );
 }
 
+function MarqueeStrip() {
+  return (
+    <div className="relative z-10 border-y hairline bg-background/40 py-6 sm:py-8 backdrop-blur-sm">
+      <Marquee3D
+        items={[
+          "MERN Stack",
+          "React",
+          "Node.js",
+          "MongoDB",
+          "Supabase",
+          "C++ · DSA",
+          "Python",
+          "AI-Native",
+          "TypeScript",
+        ]}
+        speed={44}
+      />
+    </div>
+  );
+}
 
 function Hero() {
   return (
