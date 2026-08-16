@@ -829,6 +829,8 @@ function Projects() {
                 </div>
               </div>
             </article>
+            </Tilt>
+            </Reveal>
           );
         })}
       </div>
