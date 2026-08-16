@@ -512,11 +512,13 @@ function Hero() {
             <Reveal as="p" delay={80} className="mt-6 sm:mt-8 text-xl sm:text-2xl md:text-3xl font-display text-muted-foreground">
               Hi, I&apos;m
             </Reveal>
-            <Reveal as="h1" delay={140} variant="blur" className="font-display mt-2 text-[clamp(3rem,13vw,7.5rem)] leading-[0.9] tracking-tight break-words">
-              Saurav
+            <h1 className="font-display mt-2 text-[clamp(3rem,13vw,7.5rem)] leading-[0.9] tracking-tight break-words">
+              <SplitText text="Saurav" delay={140} />
               <br />
-              <span className="italic text-primary">Gaur.</span>
-            </Reveal>
+              <span className="italic text-primary">
+                <SplitText text="Gaur." delay={420} />
+              </span>
+            </h1>
 
             <Reveal as="p" delay={220} className="mt-5 sm:mt-6 text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-muted-foreground">
               Full-Stack Developer · AI-Native Builder · SDE in the making
