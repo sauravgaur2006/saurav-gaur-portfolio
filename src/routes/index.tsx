@@ -379,13 +379,15 @@ const beyond = [
 
 function Portfolio() {
   return (
-    <div className="min-h-screen grain">
+    <div className="relative min-h-screen grain">
       <SmoothScroll />
       <ScrollProgress />
       <CursorGlow />
+      <ParticleField density={95} />
       <Nav />
-      <main>
+      <main className="relative z-10">
         <Hero />
+        <MarqueeStrip />
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10">
           <About />
           <Projects />
