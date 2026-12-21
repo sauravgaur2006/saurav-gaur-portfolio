@@ -37,6 +37,7 @@ import {
   Database,
   Globe,
   Megaphone,
+  FileText,
 } from "lucide-react";
 const sauravAsset = { url: "/images/saurav.png" };
 const vivaWorkflowAsset = { url: "/images/vivaai-workflow.png" };
@@ -70,6 +71,7 @@ const EMAIL = "sauravgaur1354@gmail.com";
 const GITHUB = "https://github.com/Sauravgaur2006";
 const LINKEDIN =
   "https://www.linkedin.com/in/saurav-gaur-612386326?utm_source=share_via&utm_content=profile&utm_medium=member_ios";
+const RESUME_URL = "/Saurav-Gaur-Resume.pdf";
 
 const nav = [
   { label: "Home", href: "#top" },
@@ -614,6 +616,15 @@ function Nav() {
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all group-hover:w-full" />
             </a>
           ))}
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            Resume
+          </a>
         </nav>
         <button
           type="button"
@@ -633,11 +644,24 @@ function Nav() {
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="border-b hairline py-3 text-sm text-muted-foreground last:border-b-0 hover:text-foreground transition-colors"
+                className="border-b hairline py-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 {n.label}
               </a>
             ))}
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between py-3 text-sm font-medium text-primary hover:opacity-80 transition-opacity"
+            >
+              <span className="inline-flex items-center gap-2">
+                <FileText className="h-4 w-4" />
+                View Resume
+              </span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </nav>
       ) : null}
@@ -727,6 +751,18 @@ function Hero() {
                 >
                   Explore My Work
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.25}>
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group press inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/50 px-5 sm:px-6 py-3 text-sm font-medium text-foreground backdrop-blur hover:border-primary hover:bg-primary/10 transition-colors"
+                >
+                  <FileText className="h-4 w-4 text-primary" />
+                  View Resume
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                 </a>
               </Magnetic>
             </Reveal>
@@ -1302,7 +1338,7 @@ function Contact() {
             Open to SDE roles, internships and interesting collaborations. The
             fastest way to reach me is email.
           </p>
-          <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <ContactCard
               icon={<Mail className="h-4 w-4" />}
               label="Email"
@@ -1320,6 +1356,12 @@ function Contact() {
               label="GitHub"
               value="@Sauravgaur2006"
               href={GITHUB}
+            />
+            <ContactCard
+              icon={<FileText className="h-4 w-4" />}
+              label="Resume"
+              value="View PDF"
+              href={RESUME_URL}
             />
           </div>
         </div>
@@ -1339,11 +1381,12 @@ function ContactCard({
   value: string;
   href: string;
 }) {
+  const opensInNewTab = href.startsWith("http") || href.endsWith(".pdf");
   return (
     <a
       href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noreferrer" : undefined}
+      target={opensInNewTab ? "_blank" : undefined}
+      rel={opensInNewTab ? "noreferrer" : undefined}
       className="group lift press shine flex items-center justify-between rounded-2xl border hairline bg-background/40 px-5 py-4 hover:bg-background hover:border-primary/40"
     >
       <div className="min-w-0">
