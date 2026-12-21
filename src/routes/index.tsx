@@ -35,6 +35,8 @@ import {
   Shield,
   CloudLightning,
   Database,
+  Globe,
+  Megaphone,
 } from "lucide-react";
 const sauravAsset = { url: "/images/saurav.png" };
 const vivaWorkflowAsset = { url: "/images/vivaai-workflow.png" };
@@ -104,9 +106,9 @@ const timeline = [
   },
   {
     year: "2026",
-    title: "DSA in C++ · SDE Focus",
+    title: "DSA in C++ · App Dev · SDE Focus",
     detail:
-      "Deep in DSA with C++ and preparing seriously for SDE roles while continuing to ship. DevOps is something I will be learning next.",
+      "Deep in DSA with C++, learning App Development, and preparing seriously for SDE roles while continuing to ship. DevOps is something I will be learning next.",
   },
 ];
 
@@ -490,9 +492,29 @@ const skillGroups = [
 
 const learning = [
   "DSA in C++",
+  "App Development",
   "System Design basics",
   "DevOps fundamentals (learning next)",
   "Advanced backend architecture",
+];
+
+const leadership = [
+  {
+    role: "Web Development Head",
+    org: "IEEE CIS VIT Pune",
+    detail:
+      "Leading web development initiatives and building digital experiences for the IEEE Computational Intelligence Society student chapter at VIT Pune.",
+    tags: ["Web Development", "Leadership", "IEEE CIS"],
+    icon: Globe,
+  },
+  {
+    role: "Publicity & Outreach Co-Head",
+    org: "AWS SBG VIT Pune",
+    detail:
+      "Co-leading publicity, outreach, and community engagement efforts for the AWS Student Builder Group club at VIT Pune.",
+    tags: ["Publicity", "Outreach", "AWS SBG"],
+    icon: Megaphone,
+  },
 ];
 
 const experience = [
@@ -789,10 +811,21 @@ function About() {
           </p>
           <p>
             Right now I&apos;m deep into{" "}
-            <span className="text-foreground">DSA with C++</span>, preparing for{" "}
-            <span className="text-foreground">SDE interviews</span>. I will be
-            learning <span className="text-foreground">DevOps fundamentals next</span>{" "}
-            — I&apos;m not claiming it as a current skill yet.
+            <span className="text-foreground">DSA with C++</span> and learning{" "}
+            <span className="text-foreground">App Development</span>, preparing
+            for <span className="text-foreground">SDE interviews</span>. I will
+            be learning{" "}
+            <span className="text-foreground">DevOps fundamentals next</span> —
+            I&apos;m not claiming it as a current skill yet.
+          </p>
+          <p>
+            On campus, I serve as{" "}
+            <span className="text-foreground">Web Development Head</span> at{" "}
+            <span className="text-foreground">IEEE CIS VIT Pune</span> and{" "}
+            <span className="text-foreground">
+              Publicity &amp; Outreach Co-Head
+            </span>{" "}
+            at <span className="text-foreground">AWS SBG VIT Pune</span>.
           </p>
           <p>
             I use AI tools — Claude, Gemini, Lovable, Cursor — daily. Not as a
@@ -1107,6 +1140,57 @@ function Experience() {
         title="Experience."
         index="04"
       />
+      <div className="mb-10 sm:mb-12">
+        <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-5">
+          Leadership &amp; campus roles
+        </div>
+        <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
+          {leadership.map((l) => {
+            const Icon = l.icon;
+            return (
+              <div
+                key={l.role}
+                className="group lift relative overflow-hidden rounded-2xl border border-primary/30 bg-surface/60 p-6 sm:p-8 hover:bg-surface hover:border-primary/50 transition-all"
+              >
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/10 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity"
+                />
+                <div className="relative">
+                  <div className="flex items-center justify-between gap-4 mb-5">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/30 bg-primary/10">
+                      <Icon className="h-5 w-5 text-primary" />
+                    </div>
+                    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-primary font-mono">
+                      Leadership
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl sm:text-3xl">
+                    {l.role}
+                  </h3>
+                  <div className="text-sm font-mono text-primary mt-1.5">
+                    {l.org}
+                  </div>
+                  <p className="text-muted-foreground text-sm mt-4 leading-relaxed">
+                    {l.detail}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-5">
+                    {l.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border hairline bg-background/40 px-2.5 py-1 text-[11px] text-muted-foreground font-mono"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {experience.map((e) => {
           const Icon = e.icon;
