@@ -32,6 +32,9 @@ import {
   Target,
   Menu,
   X,
+  Shield,
+  CloudLightning,
+  Database,
 } from "lucide-react";
 const sauravAsset = { url: "/images/saurav.png" };
 const vivaWorkflowAsset = { url: "/images/vivaai-workflow.png" };
@@ -276,6 +279,169 @@ const projects: Project[] = [
     liveUrl: "https://viva-ai-proctor.lovable.app",
     detailsUrl: "https://viva-ai-proctor.lovable.app",
     icon: Brain,
+  },
+  {
+    featured: true,
+    tag: "Cyber Deception SOC — Contributor",
+    name: "NexusGuard",
+    tagline: "Unified cyber-deception & threat-monitoring SOC platform",
+    description:
+      "A multi-portal database security and cyber-deception platform that reflects live schemas, deploys synthetic decoy environments, and streams real-time threat telemetry to a centralized SOC dashboard.",
+    longDescription:
+      "Built as a collaborative monorepo with a central FastAPI backend, managed PostgreSQL, and three independently deployed Vercel portals — the Main SOC Dashboard, an Employee Portal, and an Attack Console. I contributed to the public repository, including the deception and schema intelligence layers.",
+    highlights: ["Contributor", "Real-Time SOC", "Cyber Deception", "Multi-Tenant", "Zero Trust"],
+    tech: ["React", "TypeScript", "FastAPI", "PostgreSQL", "WebSockets", "SQLAlchemy"],
+    features: [
+      "Schema intelligence with reflection, normalization & snapshot graphs",
+      "Decoy schema generation & deployment with synthetic Faker datasets",
+      "Real-time SOC alerting over WebSockets & event ingestion",
+      "Automated IP containment middleware & incident state tracking",
+      "Three live portals: SOC, Employee & Attack Console",
+    ],
+    sections: [
+      {
+        heading: "Core Features",
+        bullets: [
+          "Schema Intelligence — automated database reflection, graph modeling, normalization, and versioned schema snapshots across DB adapters",
+          "Deception Engine — generates and deploys isolated decoy schemas with realistic synthetic records and verification checks",
+          "Threat Monitoring — live WebSocket SOC stream, security event ingestion with per-API-key rate limiting, and incident tracking",
+          "Three Deployed Consoles — Main SOC Dashboard (nexusguard-main.vercel.app), Employee Portal (nexus-guard-emp.vercel.app), and Attack Console (nexus-guard-attack-console.vercel.app)",
+        ],
+      },
+      {
+        heading: "Security Architecture",
+        bullets: [
+          "No public signup — admin CLI or one-time bootstrap user provisioning",
+          "HMAC-SHA256 session cookies with strict CORS & WebSocket origin validation",
+          "Tenant-isolated metadata and decoy dataset caching",
+          "Automated IP containment middleware and device tracking",
+          "HTTPS-enforced onboarding in production with reversible demo cleanup",
+        ],
+      },
+      {
+        heading: "How It Was Built",
+        body:
+          "The central API and monitoring worker run on Python FastAPI and SQLAlchemy backed by PostgreSQL on Render, using NetworkX for graph logic, Faker for decoy data, and WebSockets for live SOC events. The Main SOC Dashboard is built with React 18, TypeScript, Vite, Tailwind CSS, and Recharts. As a contributor (PR #1), I worked on the deception engine and schema intelligence modules.",
+      },
+      {
+        heading: "Tech Stack",
+        bullets: [
+          "Frontend — React 18, TypeScript, Vite, Tailwind CSS, Recharts",
+          "Backend — Python, FastAPI, Uvicorn, Pydantic",
+          "Database — PostgreSQL / MySQL via SQLAlchemy & psycopg",
+          "Security & Data — NetworkX, Faker, WebSockets, HMAC sessions",
+          "Deployment — Vercel (3 portals) + Render (API, Worker, Postgres)",
+        ],
+      },
+    ],
+    images: [],
+    liveUrl: "https://nexusguard-main.vercel.app",
+    detailsUrl: "https://github.com/sarveshhk51/NexusGuard",
+    icon: Shield,
+  },
+  {
+    featured: true,
+    tag: "Power-Outage Forecasting — Contributor",
+    name: "GridGuardian",
+    tagline: "Explainable 3-hour power-outage risk forecasting with spatial weather AI",
+    description:
+      "Predicts every hour whether a county will transition into a sustained power outage within the next three hours — combining neighborhood weather context, calibrated gradient boosting, and live GIS visualization.",
+    longDescription:
+      "GridGuardian pairs class-weighted XGBoost with spatial neighbor weather features from EAGLE-I and NOAA data, calibrated out-of-fold with Platt scaling and explained through TreeSHAP attributions. It includes a timestamp-aware historical replay engine and an interactive React + Leaflet map. I contributed to this team project and its public repository.",
+    highlights: ["Contributor", "Explainable AI", "Calibrated ML", "GIS Replay", "31 Tests Passing"],
+    tech: ["React", "TypeScript", "FastAPI", "XGBoost", "Leaflet", "Python"],
+    features: [
+      "3-hour ahead county-level outage transition forecasting",
+      "Spatial neighbor weather context (+15.4% Average Precision)",
+      "Platt sigmoid probability calibration (ECE 2.10%, Brier 0.0385)",
+      "Grouped TreeSHAP attributions for transparent risk drivers",
+      "Interactive Leaflet GIS map with live NOAA & Beryl replay modes",
+    ],
+    sections: [
+      {
+        heading: "Key Research Results",
+        bullets: [
+          "Spatial Neighborhood Value — neighbor wind gust & pressure features lifted out-of-time Average Precision from 0.1740 to 0.2009 (+15.4%) and held-out county transfer from 0.3450 to 0.3956 (+14.6%)",
+          "Calibrated Probabilities — out-of-fold Platt sigmoid calibration brought Expected Calibration Error to 2.10% and Brier score to 0.0385",
+          "Telemetry Delay Penalty — under a 120-minute weather feed delay, mean lead time dropped from 2.70h to 2.29h (~25 min lost) and recall from 100% to 92.86%",
+        ],
+      },
+      {
+        heading: "How It Was Built",
+        body:
+          "Structured across four engineering tracks covering geospatial data ingestion (EAGLE-I + NOAA + county adjacency), ML training and Platt calibration with TreeSHAP explainability, a FastAPI backend with a timestamp-aware historical replay engine, and a responsive React + TypeScript + Leaflet dashboard deployed on Vercel. All 31 unit and integration tests pass.",
+      },
+      {
+        heading: "Tech Stack",
+        bullets: [
+          "Frontend — React 18, TypeScript, Vite, Tailwind CSS, Leaflet",
+          "Backend — Python 3.10+, FastAPI, Uvicorn, Pydantic",
+          "ML & Data — XGBoost, scikit-learn, SciPy, pandas, NumPy, PyArrow, TreeSHAP",
+          "Testing & Ops — pytest (31 passing), Docker, Vercel",
+        ],
+      },
+    ],
+    images: [],
+    liveUrl: "https://grid-guardian-lake.vercel.app",
+    detailsUrl: "https://github.com/gandharvsaptashwa2007-hue/GridGuardian",
+    icon: CloudLightning,
+  },
+  {
+    featured: true,
+    tag: "Database Performance — Author",
+    name: "Index Recommendation System",
+    tagline: "Automatic SQL index recommendation & benchmarking from query workloads",
+    description:
+      "A four-stage pipeline that parses SQL query workloads, ranks candidate indexes using rule-based and machine-learning scoring, and benchmarks before/after latency and storage overhead on a ~160k-row database.",
+    longDescription:
+      "Built for our DBMS course project (DBMS_CP), the system replaces manual index tuning with an end-to-end automated workflow. It connects workload generation, AST-based SQL analysis, Random Forest index scoring, and an interactive Streamlit + Plotly dashboard through a strict four-file JSON/CSV data contract.",
+    highlights: ["Author", "SQL Parsing", "ML Scoring", "Benchmarking", "Live Dashboard"],
+    tech: ["Python", "MySQL", "sqlglot", "scikit-learn", "Streamlit", "Plotly"],
+    features: [
+      "AST-based SQL parser extracting WHERE, JOIN, ORDER BY & GROUP BY columns",
+      "Hybrid rule-based + RandomForestClassifier index scoring",
+      "Automated before/after query latency & storage overhead benchmarking",
+      "Interactive Streamlit + Plotly dashboard with MySQL or simulated fallback",
+      "Clean four-file data contract connecting all pipeline stages",
+    ],
+    sections: [
+      {
+        heading: "Pipeline Architecture",
+        bullets: [
+          "Database & Workload — MySQL schema with Student (10k), Course (500), Enrollment (50k), and Attendance (100k) tables seeded reproducibly with Faker, plus 40+ categorized SQL queries with execution frequencies",
+          "Workload Analyzer — parses SQL statements via sqlglot into analyzed_workload.json capturing clause columns and query frequencies",
+          "Recommendation Engine — generates candidate indexes and scores them with a hybrid heuristic and scikit-learn RandomForestClassifier",
+          "Benchmark & Dashboard — executes queries before and after index creation, tracks storage overhead, and visualizes metrics in Streamlit",
+        ],
+      },
+      {
+        heading: "Benchmark Highlights",
+        bullets: [
+          "43 analyzed queries totaling 2,357 workload executions across 4 tables",
+          "49 benchmarked index runs with up to 85.7% query latency reduction on selective lookups",
+          "56.06 MB cumulative storage overhead measured across the benchmark suite",
+          "Automated unit test suite via Python unittest",
+        ],
+      },
+      {
+        heading: "How It Was Built",
+        body:
+          "Authored in Python around a modular four-stage repository (database, workload, analyzer, recommendation, benchmark, and Streamlit dashboard) with frozen JSON/CSV handoff schemas between stages. The app connects directly to MySQL 8.0+ or falls back cleanly to simulated/recorded benchmarks so it can be explored live on Streamlit Cloud.",
+      },
+      {
+        heading: "Tech Stack",
+        bullets: [
+          "Language & Data — Python 3.10+, pandas, Faker",
+          "Database & Parsing — MySQL 8.0+, mysql-connector-python, sqlglot",
+          "Machine Learning — scikit-learn (RandomForestClassifier), joblib",
+          "Dashboard & Viz — Streamlit, Plotly (deployed on Streamlit Cloud)",
+        ],
+      },
+    ],
+    images: [],
+    liveUrl: "https://dbmscp-uvbc3fflgypka6soxh5643.streamlit.app/",
+    detailsUrl: "https://github.com/sauravgaur2006/DBMS_CP",
+    icon: Database,
   },
 ];
 
