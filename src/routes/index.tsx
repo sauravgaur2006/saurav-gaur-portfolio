@@ -770,12 +770,12 @@ function Hero() {
 
           {/* Portrait */}
           <div className="md:col-span-5 order-1 md:order-2 flex justify-center md:justify-end">
-            <div className="relative flex w-full max-w-[280px] sm:max-w-[320px] md:max-w-none flex-col items-center md:items-end">
+            <div className="relative flex w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] flex-col items-center">
               <div
                 aria-hidden
                 className="absolute -inset-4 sm:-inset-6 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl"
               />
-              <Parallax speed={0.06} className="relative w-full md:w-[360px]">
+              <Parallax speed={0.06} className="relative w-full">
                 <Tilt max={9} className="rounded-[1.75rem]">
                   <div className="relative w-full rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/60 via-primary/20 to-transparent shadow-[0_40px_90px_-40px_var(--color-primary)]">
                     <div className="rounded-[1.65rem] overflow-hidden bg-surface">
